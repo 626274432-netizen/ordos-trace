@@ -1,0 +1,1513 @@
+/* 收购企业与销售门店。横幅独立于地图容器，地图保留完整交互面积。 */
+#app .workspace.r1 {
+  --trade-scene: url("/ordos-trace/app/meadow/trade.jpg");
+  --trade-y: 39%;
+}
+#app .workspace.r3 {
+  --trade-scene: url("/ordos-trace/app/meadow/retail.jpg");
+}
+#app .workspace:is(.r1, .r3),
+#insights .saleDetail {
+  --trade-serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+  --trade-stroke: #e0e7de;
+  --trade-low: #576f65;
+  --trade-green: #073c34;
+  font-variant-numeric: tabular-nums;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle {
+  min-height: clamp(125px, 9.4vw, 156px);
+  padding: 20px clamp(24px, 2.45vw, 44px);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  color: #fffbed;
+  background: #073c34;
+  box-shadow:
+    inset 0 0 0 1px #fff5d220,
+    0 5px 16px #04251d0a;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle:before {
+  display: block;
+  content: "";
+  inset: 0;
+  mask: none;
+  opacity: 1;
+  z-index: -1;
+  background:
+    linear-gradient(
+      95deg,
+      #042e29ed 2%,
+      #04382bbb 19%,
+      #073c3415 48%,
+      transparent 70%,
+      #052e29aa 100%
+    ),
+    var(--trade-scene) center var(--trade-y, 49%) / cover no-repeat;
+  transition: transform 0.8s ease-out;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle:hover:before {
+  transform: scale(1.025);
+}
+#app .workspace:is(.r1, .r3) .sectionTitle h2 {
+  color: #fffbed;
+  font: 700 clamp(28px, 2.2vw, 36px)/1.2 var(--trade-serif);
+  letter-spacing: 0.05em;
+  text-shadow: 0 2px 8px #163c2c45;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle p {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 11px 0 0;
+  color: #f5edd4;
+  line-height: 1.3;
+  font-size: 14px;
+  letter-spacing: 0.045em;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle p:before {
+  content: "";
+  display: block;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1px solid #f2ca82;
+  outline: 1px solid #f2ca82;
+  outline-offset: 2px;
+  margin-left: 4px;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle .line {
+  justify-content: flex-end;
+  gap: 8px;
+  align-self: flex-end;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle .line :is(select, button) {
+  min-height: 40px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid #fbf9ee63;
+  text-shadow: 0 1px 4px #163c2c67;
+  background-color: #072e28bb;
+  color: #fffbed;
+  backdrop-filter: blur(14px);
+}
+#app .workspace:is(.r1, .r3) .sectionTitle .line select {
+  background-image: none;
+  appearance: auto;
+  padding: 0 11px;
+  cursor: pointer;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle option {
+  color: #073c34;
+  background-color: #fffdf8;
+}
+#app .workspace.r3 .sectionTitle .line .jumpStore {
+  display: inline-flex;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle .line .btn {
+  color: #133d33;
+  background: #f4ddaa;
+  border-color: #f4ddaa;
+  text-shadow: none;
+}
+#app .workspace:is(.r1, .r3) .sectionTitle .line :is(select, button):hover {
+  background: #fffae8;
+  color: #063a31;
+  text-shadow: none;
+}
+/* 业务卡片、补货与批次 */
+#insights .saleDetail {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--trade-green);
+}
+#insights .saleDetail :is(.panel, .station, .loadCard) {
+  min-width: 0;
+  border-radius: 16px;
+}
+#insights .saleDetail > *,
+#insights .saleDetail .needBoard,
+#insights .saleDetail .procure {
+  margin: 0;
+  min-width: 0;
+}
+#insights .saleDetail > .panel,
+#insights .saleDetail .arrival {
+  border: 1px solid var(--trade-stroke);
+  background: #fffefa;
+  box-shadow: 0 4px 16px #123b2e04;
+}
+#insights .saleDetail .head {
+  margin-bottom: 16px;
+}
+#insights .saleDetail :is(.head, .arrival > .between, .station > .between) h3 {
+  font: 700 clamp(19px, 1.45vw, 23px)/1.28 var(--trade-serif);
+  letter-spacing: 0.04em;
+}
+#insights .saleDetail .head h3:before {
+  width: 9px;
+  height: 9px;
+  margin-inline: 3px;
+  background: #d9af67;
+  border: 2px solid #fffefa;
+  outline: 1px solid #b58c47;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+#insights .saleDetail .needList {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+}
+#insights .saleDetail .needTile {
+  padding: 16px 20px;
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid #e4e7d8;
+  background: linear-gradient(120deg, #f3f7ef, #fcf7e9);
+}
+#insights .saleDetail .needTile h3 {
+  display: block;
+  font-size: 16px;
+  margin: 0;
+}
+#insights .saleDetail .needTile strong {
+  font:
+    650 30px/1.1 Arial,
+    sans-serif;
+  color: var(--trade-green);
+}
+#insights .saleDetail .needTile small {
+  color: #516a5d;
+}
+#insights .saleDetail .needTile .between {
+  flex-wrap: wrap;
+}
+#insights .saleDetail .needTile .between:last-child {
+  margin-top: auto;
+  padding-top: 9px;
+  border-color: #ccd7c5;
+}
+#insights .saleDetail .needTile .link {
+  font-weight: 600;
+  background: #fff;
+  border-radius: 8px;
+  padding: 7px 12px;
+  box-shadow: 0 1px 3px #1c51200c;
+}
+#insights .saleDetail .needTile .link:hover {
+  background: var(--trade-green);
+  color: #fff;
+}
+#insights .saleDetail .trade-total {
+  color: #08745d;
+  font-size: 14px;
+}
+#insights .saleDetail .trade-id {
+  letter-spacing: 0.02em;
+  color: var(--trade-green);
+}
+#insights .saleDetail .batchRecords td:last-child :is(.btn, .light) {
+  padding: 7px 10px;
+  font-size: 13px;
+  margin-right: 5px;
+}
+#insights .saleDetail .batchRecords td:last-child :is(.btn, .light) svg {
+  display: none;
+}
+#insights .saleDetail .batchRecords td {
+  border-color: #ebeee8;
+}
+#insights .saleDetail .batchRecords th {
+  background: #f0f4ee;
+  color: #435e50;
+}
+#insights .saleDetail .batchRecords tr:hover td {
+  background: #f9f8ee;
+}
+#insights .saleDetail .batchRecords .link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* 收购重量分畜种展示，不在同一个均重里混合牛羊。 */
+#insights .r1 .procure {
+  gap: 16px;
+}
+#insights .r1 .loadCard {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  padding: clamp(20px, 1.75vw, 32px);
+  border: 1px solid #e5deca;
+  color: #513e1b;
+  background:
+    radial-gradient(ellipse at 100% 0%, #f4e1bd, transparent 70%),
+    linear-gradient(120deg, #fffdf6, #f6edda);
+}
+#insights .r1 .loadCard + .loadCard {
+  border-color: #0a443c;
+  color: #fdf9e9;
+  background:
+    radial-gradient(ellipse at 100% 0%, #11725f, transparent 70%),
+    linear-gradient(130deg, #053c34, #0b5445);
+}
+#insights .loadCard .between {
+  flex-wrap: wrap;
+}
+#insights .loadCard strong {
+  font-size: 16px;
+  color: inherit;
+  margin: 0;
+  letter-spacing: 0;
+}
+#insights .trade-entry {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  opacity: 0.9;
+  font-size: 13px;
+}
+#insights .loadCard:hover .trade-entry {
+  gap: 6px;
+}
+#insights .trade-weight {
+  display: block;
+  font:
+    600 clamp(34px, 3vw, 52px)/1.1 Arial,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin-block: 4px;
+  overflow-wrap: anywhere;
+}
+#insights .trade-weight small {
+  font-size: 16px;
+  letter-spacing: 0;
+  margin-left: 7px;
+}
+#insights .trade-parts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 18px;
+  row-gap: 8px;
+  border-top: 1px solid #b9965d40;
+  font-size: 14px;
+  padding-top: 16px;
+}
+#insights .trade-parts b {
+  font-size: 18px;
+}
+#insights .trade-parts small {
+  display: block;
+  opacity: 0.87;
+  font-size: 12px;
+  margin-top: 4px;
+}
+#insights .loadCard + .loadCard .trade-parts {
+  border-color: #e9fde02b;
+}
+.trade-lot {
+  display: grid;
+  grid-template-columns: 60px 1fr auto auto;
+  gap: 12px;
+  border-color: #e2e7df;
+  line-height: 1.55;
+}
+.trade-lot img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  object-position: 72% center;
+  border-radius: 10px;
+}
+.trade-lot small {
+  display: block;
+  color: #546e62;
+}
+.trade-lot strong {
+  color: #08745d;
+  font-weight: 650;
+  font-size: 17px;
+}
+.trade-lot:hover {
+  background: #faf9ef;
+}
+@media (min-width: 1200px) {
+  #insights .r1.saleDetail:has(.needTile:only-child) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr);
+  }
+  #insights .r1.saleDetail > :nth-child(n + 3) {
+    grid-column: 1/-1;
+  }
+  #insights .r1.saleDetail .needBoard:has(.needTile:only-child) {
+    display: flex;
+    flex-direction: column;
+  }
+  #insights .r1 .needList:has(.needTile:only-child) {
+    flex: 1;
+  }
+}
+#insights .trade-contacts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+#insights .trade-house {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 12px;
+  border: 1px solid #e0e7de;
+  padding: 13px 16px 10px;
+  background: #fff;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+#insights .trade-house.trading {
+  background: #f0f7f1;
+  border-color: #c8e2d5;
+}
+#insights .trade-house:hover {
+  border-color: #a7c7b8;
+  box-shadow: 0 3px 13px #254e3610;
+}
+#insights .trade-owner {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: var(--trade-green);
+}
+#insights .trade-owner b {
+  font-size: 16px;
+}
+#insights .trade-owner .person-seal {
+  flex: none;
+}
+#insights .trade-owner > span:nth-child(2) > span {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+  color: var(--trade-low);
+}
+#insights .trade-owner > span > small {
+  margin-left: 6px;
+  color: #77511d;
+}
+#insights .trade-owner > svg:last-child {
+  margin-left: auto;
+  color: var(--trade-low);
+}
+#insights .trade-house .between {
+  margin-top: auto;
+  border-top: 1px solid #e3eae1;
+  padding-top: 7px;
+  color: var(--trade-low);
+}
+#insights .trade-house.trading .between small {
+  font-weight: 600;
+  color: #075d47;
+}
+#insights .trade-house .between button {
+  min-height: 35px;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+/* 门店验货和冷链 */
+#insights .r3 .salesGrid {
+  gap: 20px;
+}
+#insights .r3 .arrival {
+  gap: 14px;
+  min-width: 0;
+  scroll-margin-top: 16px;
+}
+#insights .arrival .chips {
+  gap: 6px;
+  padding-block: 2px;
+}
+#insights .arrival .chips button {
+  min-height: 36px;
+  flex: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #44665a;
+  background: #eef3ef;
+}
+#insights .arrival .chips button:hover {
+  background: #d9eee2;
+}
+#insights .arrival .chips .chosenChip,
+#insights .arrival .chips .chosenChip:hover {
+  background: #073c34;
+  color: #fffae9;
+}
+#insights .trade-origin {
+  color: #fffdf0;
+  padding: 20px 24px;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 144px;
+  background: #083c34;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+#insights .trade-origin:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(95deg, #083c34 35%, #083c34ee 42%, #0b3e3300 74%),
+    var(--origin) right 11% / max(220px, 65%) auto no-repeat;
+  transition: transform 0.8s;
+}
+#insights .trade-origin:hover:before {
+  transform: scale(1.04);
+}
+@media (min-width: 1041px) {
+  #insights .trade-origin {
+    flex: 1;
+    max-height: 202px;
+  }
+  #insights .trade-origin:before {
+    background-size:
+      cover,
+      max(310px, 65%) auto;
+  }
+}
+#insights .trade-origin > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #f6e5bf;
+  font-size: 13px;
+}
+#insights .trade-origin h3 {
+  font: 700 clamp(22px, 1.9vw, 30px)/1.2 var(--trade-serif);
+  text-shadow: 0 1px 10px #00251e8f;
+}
+#insights .trade-origin p {
+  font-size: 14px;
+  color: #fffaed;
+  margin: 0;
+}
+#insights .trade-origin b {
+  font-size: 18px;
+}
+#insights .delivery button {
+  gap: 13px;
+  padding: 10px 0;
+  text-align: left;
+  border-color: #e7ebe2;
+}
+#insights .delivery .trade-time {
+  font-size: 14px;
+}
+#insights .delivery .trade-time small {
+  display: block;
+  margin-top: 2px;
+  color: var(--trade-low);
+}
+#insights .delivery button i {
+  height: 8px;
+  width: 8px;
+  margin: 0 2px 0 4px;
+  position: relative;
+  background: #0a8166;
+}
+#insights .delivery button:not(:last-child) i:after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 3px;
+  height: 37px;
+  border-left: 2px dotted #b9cfc0;
+}
+#insights .delivery button:hover {
+  color: #08745d;
+  background: #f5f8f1;
+}
+#insights .r3 .station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  color: #fffdf1;
+  background:
+    radial-gradient(ellipse at 100% 0%, #11735e, transparent 65%),
+    linear-gradient(130deg, #063c34, #0b5646);
+}
+#insights .r3 .station.issue {
+  background: linear-gradient(140deg, #653020, #934421);
+}
+#insights .station h3 small {
+  color: #edd9ac;
+  font: 500 14px Arial;
+  letter-spacing: 0.08em;
+}
+#insights .station .between .link {
+  font-size: 13px;
+}
+#insights .trade-thermal {
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 2px;
+}
+#insights .trade-thermal b {
+  display: block;
+  font:
+    600 clamp(40px, 3.25vw, 56px)/1.15 Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+#insights .trade-thermal b small {
+  font-size: 20px;
+  margin-left: 6px;
+}
+#insights .trade-thermal span {
+  font-size: 13px;
+  color: #f4edce;
+}
+#insights .trade-scale {
+  display: grid;
+  width: min(62%, 330px);
+  grid-template-columns: 20% 60% 20%;
+  row-gap: 10px;
+  text-align: center;
+}
+#insights .trade-scale span,
+#insights .trade-scale div {
+  grid-column: 1/-1;
+}
+#insights .trade-scale div {
+  position: relative;
+  height: 6px;
+  background: linear-gradient(
+    90deg,
+    #7db5c2 0 19.5%,
+    transparent 19.5% 20.5%,
+    #a5e1bd 20.5% 79.5%,
+    transparent 79.5% 80.5%,
+    #f5b575 80.5% 100%
+  );
+  border-radius: 5px;
+}
+#insights .trade-scale i {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  width: 13px;
+  height: 13px;
+  background: #062f27;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  animation: trade-indicator 0.75s cubic-bezier(0.16, 0.9, 0.29, 1);
+}
+@keyframes trade-indicator {
+  from {
+    left: 10%;
+  }
+}
+#insights .trade-scale small:first-of-type {
+  transform: translateX(50%);
+}
+#insights .trade-scale small:last-of-type {
+  grid-column: 3;
+  transform: translateX(-50%);
+}
+#insights .trade-readings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 0;
+  border-block: 1px solid #eff9e636;
+  color: #d4eee4;
+  font-size: 13px;
+}
+#insights .trade-readings b {
+  display: block;
+  font-size: 18px;
+  color: #fff;
+  margin-top: 3px;
+}
+#insights .trade-pick {
+  position: relative;
+  display: block;
+  text-align: left;
+  color: #ffe1a5;
+  padding: 0 14px 0 0;
+}
+#insights .trade-pick b {
+  color: inherit;
+}
+#insights .trade-pick svg {
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+}
+#insights .trade-pick:hover {
+  color: #fff;
+}
+#insights .station .cold {
+  background: #fcfdf9;
+  border-radius: 12px;
+  flex: 1;
+}
+#insights .station .cold > .muted {
+  font-size: 13px;
+  line-height: 1.8;
+}
+#insights .station .cold .actions {
+  flex-wrap: wrap;
+}
+#insights .station .cold .actions button {
+  flex: 1;
+  font-size: 13px;
+  min-height: 39px;
+  white-space: nowrap;
+}
+@media (min-width: 820px) {
+  #insights .r3 .needList .needTile:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 28px;
+  }
+}
+@media (max-width: 1040px) {
+  #insights .trade-contacts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #app .workspace.r3 .sectionTitle .line button {
+    padding-inline: 11px;
+  }
+  #insights .saleDetail .salesGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 960px) {
+  #insights .r1 .procure {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #insights .saleDetail .trade-parts {
+    column-gap: 14px;
+  }
+}
+@media (max-width: 840px) {
+  #app .workspace:is(.r1, .r3) .sectionTitle {
+    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 16px;
+  }
+  #app .workspace:is(.r1, .r3) .sectionTitle h2 {
+    font-size: 24px;
+  }
+  #app .workspace:is(.r1, .r3) .sectionTitle p {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  #app .workspace:is(.r1, .r3) .sectionTitle .line {
+    align-self: stretch;
+    justify-content: start;
+  }
+  #app .workspace:is(.r1, .r3) .sectionTitle:before {
+    background:
+      linear-gradient(90deg, #052e28e0 3%, #092e25a1 36%, transparent 95%),
+      linear-gradient(0deg, #042b23b0, transparent 70%),
+      var(--trade-scene) 72% 50% / cover no-repeat;
+  }
+  #insights .saleDetail,
+  #insights .r3 .salesGrid,
+  #insights .r1 .procure {
+    gap: 14px;
+  }
+  #insights .saleDetail .panel,
+  #insights .r3 .station {
+    padding: 18px;
+  }
+  .trade-lot {
+    gap: 8px;
+    grid-template-columns: 46px 1fr auto auto;
+  }
+  .trade-lot img {
+    width: 46px;
+    height: 56px;
+  }
+}
+@media (max-width: 700px) {
+  #insights .r1 .procure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #insights .r1 .loadCard {
+    gap: 10px;
+  }
+  #insights .trade-contacts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #insights .trade-house {
+    padding: 11px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  #insights .trade-owner {
+    justify-content: start;
+    gap: 8px;
+  }
+  #insights .trade-house .between {
+    flex-direction: column;
+    gap: 3px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  #insights .trade-house .between button {
+    min-height: 32px;
+    padding: 5px 9px;
+  }
+  #insights .trade-owner > span:nth-child(2) > span,
+  #insights .trade-house .between small {
+    font-size: 12px;
+  }
+  #insights .trade-owner > svg:last-child,
+  #insights .trade-house .between svg {
+    display: none;
+  }
+  #insights .r1 .trade-parts {
+    padding-top: 12px;
+    column-gap: 20px;
+  }
+  #app .workspace.r3 .sectionTitle .line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
+  }
+  #app .workspace.r3 .sectionTitle .line select {
+    font-size: 13px;
+    width: 100%;
+    grid-column: auto;
+    order: -1;
+    padding-inline: 5px;
+  }
+  #app .workspace.r3 .sectionTitle .line button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  #app .workspace.r3 .sectionTitle .line button svg {
+    display: none;
+  }
+  #insights .saleDetail .head {
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  #insights .saleDetail .head h3 {
+    font-size: 18px;
+  }
+  #insights .saleDetail .head .tag {
+    font-size: 12px;
+  }
+  #insights .saleDetail .search {
+    width: 100%;
+  }
+  #insights .saleDetail .needTile {
+    padding: 14px;
+  }
+  #insights .saleDetail .needTile h3 {
+    font-size: 15px;
+  }
+  #insights .trade-origin {
+    padding: 16px;
+    min-height: 132px;
+  }
+  #insights .delivery button {
+    font-size: 13px;
+    gap: 7px;
+  }
+  #insights .delivery .trade-time {
+    font-size: 13px;
+  }
+  #insights .delivery .trade-time small {
+    font-size: 12px;
+  }
+  #insights .delivery button svg {
+    display: none;
+  }
+  #insights .station .cold {
+    padding: 13px !important;
+  }
+  #insights .trade-readings {
+    font-size: 12px;
+    gap: 6px;
+  }
+  #insights .trade-readings b {
+    font-size: 16px;
+  }
+  #insights .station .cold .actions {
+    gap: 4px;
+  }
+  #insights .station .cold .actions button {
+    padding: 7px 5px;
+  }
+  #insights .station .cold .actions svg {
+    display: none;
+  }
+  .trade-lot {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .trade-lot img {
+    display: none;
+  }
+  .trade-lot strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 373px) {
+  #app .workspace.r3 .sectionTitle .line {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  #app .workspace.r3 .sectionTitle .line select {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 405px) {
+  #app .workspace.r3 .sectionTitle {
+    padding: 16px 16px 12px;
+    gap: 12px;
+  }
+  #insights .saleDetail .panel,
+  #insights .r3 .station {
+    padding: 14px;
+  }
+  #insights .saleDetail .head h3 {
+    font-size: 17px;
+  }
+  #insights .station > .between h3 {
+    gap: 6px;
+    font-size: 17px;
+  }
+  #insights .station > .between .link svg {
+    display: none;
+  }
+  #insights .station .cold > .between:not(.head) {
+    float: none;
+    justify-content: flex-start;
+  }
+  #insights .station .cold .actions button {
+    font-size: 12px;
+  }
+  #insights .trade-origin h3 {
+    font-size: 20px;
+  }
+  #insights .delivery button {
+    gap: 5px;
+  }
+}
+@media (max-width: 360px) {
+  #insights .delivery button .tag {
+    font-size: 11px;
+    padding: 3px;
+  }
+  #insights .delivery .trade-time,
+  .saleDetail .delivery button {
+    font-size: 12px;
+  }
+  #insights .trade-readings {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #insights .saleDetail .head .light {
+    font-size: 13px;
+    padding: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #insights .trade-scale i {
+    animation: none;
+  }
+  #app .workspace:is(.r1, .r3) .sectionTitle:before,
+  #insights .trade-origin:before {
+    transition: none;
+  }
+}
+
+/* Live weight is separate from the net amount requested by a store. */
+#insights .saleDetail .needBoard {
+  background: linear-gradient(120deg, #fffefa 30%, #f2f4e9);
+  scroll-margin-top: 18px;
+}
+#insights .saleDetail .trade-filters {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+#insights .saleDetail .trade-filters button {
+  background: #eaf1eb;
+  border-radius: 8px;
+  padding: 8px 13px;
+  font-size: 13px;
+  color: #265948;
+}
+#insights .trade-filters button[aria-pressed="true"] {
+  background: #094d42;
+  color: #fffde8;
+}
+#insights .saleDetail .needTile {
+  container-type: inline-size;
+  background: #fffef9;
+  padding: 0;
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+  min-width: 0;
+}
+#insights .saleDetail .needTile[hidden] {
+  display: none;
+}
+#insights .saleDetail .need-cover {
+  padding: 14px 16px;
+  position: relative;
+  isolation: isolate;
+  background: #fef4df;
+  flex: 1;
+  display: grid;
+  gap: 7px;
+  align-content: center;
+}
+#insights .saleDetail .need-cover:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #fff7e7 26%, #fff5deed 41%, #ffecc626 75%),
+    var(--product) right 24% / 75% auto no-repeat;
+  z-index: -1;
+  transition: background-position 0.5s;
+}
+#insights .saleDetail .needTile:hover .need-cover:before {
+  background-position:
+    center,
+    right 30%;
+}
+#insights .saleDetail .need-cover .between {
+  gap: 5px;
+}
+#insights .saleDetail .need-cover h3 {
+  font-size: 17px;
+  max-width: 80%;
+  text-shadow:
+    0 0 6px #fff6dc,
+    0 0 5px #fff6dc;
+}
+#insights .saleDetail .need-cover small,
+#insights .saleDetail .need-qty {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+  color: #314f42;
+  font-size: 13px;
+}
+#insights .saleDetail .need-qty small {
+  margin-left: 4px;
+  background: #fffbefd9;
+  color: #7e5319;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+#insights .saleDetail .need-cover .tag {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#insights .saleDetail .need-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 11px 15px;
+  color: #345e50;
+  font-size: 13px;
+}
+#insights .saleDetail .needTile p {
+  margin: 10px 15px 0;
+  grid-column: 1/-1;
+}
+#insights .saleDetail .needTile .need-tools {
+  margin: 0;
+  padding: 0 15px 12px;
+  display: flex;
+  gap: 8px;
+  border: 0;
+  justify-content: stretch;
+  flex-wrap: wrap;
+}
+#insights .saleDetail .need-tools .ta-link {
+  width: auto;
+  flex: 1 auto;
+  justify-content: center;
+  font-size: 13px;
+  padding: 9px;
+  gap: 5px;
+}
+#insights .saleDetail .need-tools .ta-link svg:last-child {
+  display: none;
+}
+#insights .saleDetail .need-tools .link {
+  background: #e2f2e9;
+  box-shadow: none;
+  flex: 1;
+  padding: 9px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+#insights .saleDetail .need-tools .link:hover {
+  background: #d0eadb;
+  color: #054a3d;
+}
+@media (min-width: 820px) {
+  #insights .r3.saleDetail .needList .needTile:only-child {
+    display: grid;
+    grid-template-columns: 55% minmax(0, 1fr);
+    gap: 0;
+    align-items: center;
+  }
+  #insights .r3.saleDetail .needTile:only-child .need-cover {
+    grid-column: 1;
+    grid-row: 1/5;
+    align-self: stretch;
+  }
+  #insights .r3.saleDetail .needTile:only-child :is(.need-tools, .need-caption, p) {
+    grid-column: 2;
+  }
+}
+#insights .r1.saleDetail .loadCard {
+  isolation: isolate;
+  gap: 12px;
+  justify-content: flex-start;
+  background: #fff3d6;
+  min-width: 0;
+}
+#insights .r1.saleDetail .loadCard + .loadCard {
+  background: #083c34;
+}
+#insights .r1.saleDetail .loadCard:before {
+  content: "";
+  inset: 0;
+  position: absolute;
+  z-index: -1;
+  background:
+    linear-gradient(80deg, #fff7e6 16%, #ffefcfad 52%, #fff0bd1f),
+    url("/ordos-trace/app/meadow/dunes-small.jpg") center 46% / cover;
+  transition: transform 0.8s ease;
+}
+#insights .r1.saleDetail .loadCard + .loadCard:before {
+  background:
+    linear-gradient(75deg, #083c34 8%, #083c3499 58%, #07352e1a),
+    url("/ordos-trace/app/meadow/steppe.jpg") center 55% / cover;
+}
+#insights .r1.saleDetail .loadCard:hover:before {
+  transform: scale(1.04);
+}
+#insights .loadCard .trade-entry {
+  background: #fff9e8e6;
+  color: #654620;
+  opacity: 1;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+#insights .loadCard + .loadCard .trade-entry {
+  background: #073a2fdd;
+  color: #fffbe4;
+}
+#insights .r1 .trade-weight {
+  margin: 0;
+  line-height: 1;
+}
+#insights .r1 .trade-caption {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 13px;
+}
+#insights .r1 .loadCard .trade-parts {
+  border: 0;
+  background: #fffdf2e6;
+  border-radius: 10px;
+  display: grid;
+  gap: 8px;
+  padding: 10px 13px;
+  margin-top: auto;
+}
+#insights .r1 .loadCard + .loadCard .trade-parts {
+  background: #032d25cf;
+}
+#insights .trade-share {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  background: #d4cdb462;
+  border-radius: 9px;
+}
+#insights .trade-share i {
+  display: block;
+  height: 100%;
+  background: #be7522;
+  border-radius: 9px;
+  transform-origin: left;
+}
+#insights .loadCard + .loadCard .trade-share i {
+  background: #84ddba;
+}
+#insights .trade-species small {
+  margin: 0;
+  font-size: 13px;
+}
+#insights .r1 .trade-species {
+  display: grid;
+  gap: 9px;
+  align-items: center;
+  grid-template-columns: minmax(max-content, 1fr) minmax(max-content, 1.3fr) 1fr max-content;
+}
+#insights .r1 .trade-species > :last-child {
+  display: block;
+  font-size: 13px;
+}
+#insights .r1 .loadCard {
+  container-type: inline-size;
+}
+@container (max-width:405px) {
+  #insights .r1 .trade-species {
+    grid-template-columns: auto 1fr;
+    gap: 1px 6px;
+  }
+  #insights .r1 .trade-species > :nth-child(even) {
+    text-align: right;
+  }
+  #insights .r1 .trade-species small {
+    font-size: 12px;
+  }
+  #insights .r1 .loadCard .trade-parts {
+    gap: 9px;
+  }
+  #insights .r1 .loadCard .between {
+    gap: 3px;
+  }
+  #insights .r1 .loadCard .between strong {
+    font-size: 15px;
+  }
+  #insights .r1 .loadCard .trade-entry {
+    font-size: 12px;
+    padding: 5px;
+  }
+  #insights .r1 .trade-weight {
+    font-size: 32px;
+  }
+  #insights .saleDetail .need-cover:before {
+    background-size:
+      cover,
+      85% auto;
+  }
+}
+#insights .r3 .arrival .chips button:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #60b197;
+}
+#insights .r3 .arrival .chips [data-intake="pending"]:before {
+  background: #efb955;
+}
+#insights .r3 .arrival .chips [data-intake="held"]:before {
+  background: #e36752;
+}
+#insights .r3 .delivery {
+  background: linear-gradient(110deg, #eff7ef, #f9f6eb);
+  padding: 14px 16px 5px;
+  border-radius: 12px;
+}
+#insights .r3 .trade-legs,
+#insights .r3 .trade-legs b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#insights .r3 .trade-legs {
+  justify-content: space-between;
+  font-size: 14px;
+}
+#insights .r3 .trade-legs span {
+  font-size: 12px;
+  color: #587267;
+}
+#insights .r3 .delivery button i {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  margin: 0;
+  font: bold 13px Arial;
+  color: #fff;
+  outline: 0;
+  font-style: normal;
+}
+#insights .r3 .delivery button:not(:last-child) i:after {
+  top: 27px;
+  left: 11px;
+  height: 28px;
+}
+#insights .r3 .delivery button.trade-excess i,
+#insights .r3 .trade-excess .trade-band span span {
+  background: #bd4331;
+}
+#insights .r3 .delivery button:last-child {
+  border: none;
+}
+#insights .r3 .trade-band {
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 14px;
+}
+#insights .r3 .trade-band > span {
+  position: relative;
+  display: block;
+  height: 5px;
+  background: #cbe3dc;
+  border-radius: 5px;
+  margin-top: 5px;
+}
+#insights .r3 .trade-band span span {
+  position: absolute;
+  height: 100%;
+  background: #008169;
+  border-radius: 5px;
+}
+#insights .r3.saleDetail .station {
+  gap: 14px;
+  background:
+    linear-gradient(122deg, #05312b 4%, #094d3ccb 29%, #0d483e42),
+    linear-gradient(to bottom, #093c330e, #073a30d4 190px, #083e35 270px),
+    url("/ordos-trace/app/meadow/steppe.jpg") right top / 100% auto no-repeat,
+    #07382e;
+}
+#insights .r3 .station .trade-thermal > div:first-child span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #176153d6;
+  padding: 4px 9px;
+  border-radius: 7px;
+  margin-top: 3px;
+  color: #d8ffe8;
+}
+#insights .r3 .station.issue .trade-thermal > div:first-child span {
+  background: #ffebdc;
+  color: #a22f1f;
+  font-weight: 600;
+}
+#insights .r3 .station.issue .trade-thermal b {
+  color: #ffdbb8;
+}
+#insights .r3 .station .trade-scale {
+  width: 56%;
+  background: #032e25a6;
+  border-radius: 11px;
+  padding: 9px 17px;
+  gap: 7px 0;
+}
+#insights .r3 .station .trade-scale small {
+  white-space: nowrap;
+}
+#insights .r3 .station .trade-readings {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 0;
+  padding: 0;
+  gap: 7px;
+}
+#insights .trade-readings > * {
+  padding: 11px;
+  min-width: 0;
+  text-align: left;
+  display: block;
+  color: inherit;
+  font-size: 13px;
+  border-radius: 10px;
+  background: #ddf6df17;
+  border: 1px solid #eafdeb1c;
+}
+#insights .trade-readings :is(button, div) :is(span, b) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#insights .trade-readings .trade-pick svg {
+  position: static;
+}
+#insights .trade-readings .trade-pick {
+  color: #ffe1a5;
+}
+#insights .trade-readings :is(button, div) b {
+  margin-top: 6px;
+  font-size: 19px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+#insights .trade-readings button:hover {
+  background: #e2f8e530;
+}
+#insights .trade-readings .trade-bell {
+  background: #fff1e5;
+  color: #b23724;
+}
+#insights .trade-readings .trade-bell b {
+  color: inherit;
+}
+#insights .trade-readings .trade-bell:hover {
+  background: #ffddca;
+}
+#insights .r3 .station .cold {
+  background: linear-gradient(140deg, #fffefb, #f2f8f3);
+}
+#insights .r3 .station .cold .event {
+  background: #e8f1eb;
+  border-radius: 7px;
+}
+#insights .r3 .station .cold .event.warn {
+  background: #fff1e4;
+  color: #b23422;
+}
+@media (max-width: 610px) {
+  #insights .r3 .station .trade-readings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #insights .trade-readings > * {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 8px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #insights .trade-readings :is(button, div) b {
+    font-size: 15px;
+    margin: 0;
+    gap: 0;
+  }
+  #insights .r3 .delivery {
+    padding: 12px 9px 4px;
+  }
+  #insights .r3 .delivery button {
+    gap: 8px;
+  }
+  #insights .r3 .trade-band,
+  #insights .r3 .delivery .trade-time {
+    font-size: 12px;
+  }
+  #insights .r3 .delivery button i {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  #insights .r3 .delivery button:not(:last-child) i:after {
+    left: 8px;
+    top: 23px;
+  }
+  #insights .r3 .trade-thermal {
+    gap: 7px;
+  }
+  #insights .r3 .station .trade-scale {
+    padding: 9px 15px;
+    width: 51%;
+  }
+  #insights .r3 .station .trade-scale small {
+    font-size: 11px;
+  }
+  #insights .r3 .station .trade-thermal > div:first-child span {
+    font-size: 12px;
+    padding: 4px 6px;
+  }
+}
+@media (max-width: 379px) {
+  #insights .r3 .trade-legs {
+    font-size: 13px;
+  }
+  #insights .r3 .delivery button i {
+    display: none;
+  }
+  #insights .r3 .delivery button {
+    gap: 4px;
+  }
+  #insights .trade-readings > * {
+    flex-direction: column;
+    align-items: start;
+  }
+  #insights .r3 .loadCard {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #insights .r1 .trade-share i,
+  #insights .trade-band span span {
+    animation: grow 0.7s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #insights .saleDetail .need-cover:before,
+  #insights .r1.saleDetail .loadCard:before {
+    transition: none;
+  }
+}
+
+#insights .r3 .trade-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  justify-content: space-between;
+  color: #536d61;
+  font-size: 13px;
+}
+#insights .r3 .trade-receipt span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#insights .r3 .trade-receipt b {color: #104a3e}
+#insights .saleDetail .needTile.closed { opacity: 1; filter: saturate(.35); }
+#insights .saleDetail .trade-filters button:hover { box-shadow: inset 0 0 0 1px #6d9b87; }
+
+
+#modal .trade-shop-row { display: grid; }
+#modal .trade-shop-row strong { white-space: nowrap; }
+#insights .r1 .trade-caption { flex-wrap: wrap; }
+@media (min-width:1041px) {
+  #insights .r3 .trade-origin { max-height: 256px; }
+}
+@media(max-width:360px) {
+  #insights .r1.saleDetail .loadCard { padding: 14px; }
+  #insights .saleDetail .need-cover { padding: 12px; }
+  #insights .saleDetail .need-qty small { font-size: 12px; }
+}

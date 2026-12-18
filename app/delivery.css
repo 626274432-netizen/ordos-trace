@@ -1,0 +1,147 @@
+:root {
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #0d4238;
+  background: #f4f5ee;
+  --pine: #006a55;
+  --fine: #dce6dc;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing:border-box }
+body {
+  min-height:100svh; margin:0;
+  background:radial-gradient(ellipse at top right, #e1eeea, transparent 68%), radial-gradient(ellipse at bottom left,#f7efdb,transparent 60%);
+  display:grid; align-items:safe center;
+}
+[hidden] { display:none!important }
+main { width:min(1120px,94vw); margin:auto; padding:20px 0 }
+button,select,a { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation }
+button { background:none; border:none; padding:0 }
+button:focus-visible,select:focus-visible,a:focus-visible { outline:3px solid #df9935; outline-offset:3px }
+header,#brand,label,.overline,#where,.player,article h2,article a,.player button,footer { display:flex; align-items:center; gap:10px }
+header,footer { justify-content:space-between }
+header { margin-bottom:21px }
+#brand { font-size:18px; font-weight:700; letter-spacing:.09em }
+#brand svg { width:36px; height:36px }
+label { font-size:13px; color:#507069 }
+select { color:#155445; max-width:55vw; border:1px solid #c6dbd1; padding:9px 14px; border-radius:10px; background:#fffffbd9; font-weight:600; font-size:14px }
+#loading,#journey { background:#fffefa; border-radius:24px; border:1px solid #fff; overflow:hidden; box-shadow:0 20px 48px #16362b11 }
+#loading { text-align:center; padding:14vh 20px }
+#loading button { color:var(--pine); font-weight:600; margin-left:10px; text-decoration:underline }
+#alert { background:#8b3c23; color:white; font-size:15px; text-align:center; padding:10px }
+.scene { display:grid; grid-template-columns:1.78fr 1fr; min-height:clamp(332px,49vh,460px) }
+.vista { background:#0d433b; position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; color:#fff8e3; padding:clamp(24px,3vw,42px); isolation:isolate }
+#backdrop,.vista:after, #backdrop img { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
+#backdrop img { object-fit:cover; object-position:60% 27% }
+.vista:after { content:""; z-index:-1; background:linear-gradient(119deg,#042d29a9,transparent 54%),linear-gradient(0deg,#042821f2,transparent 64%) }
+.overline { letter-spacing:.17em; font-weight:600; font-size:14px; text-shadow:0 1px 8px #0d2f26 }
+.overline:before { width:10px; height:10px; transform:rotate(45deg); border:1px solid #ffd681; box-shadow:inset 0 0 0 2px #15362e; background:#f4bd55; content:""; margin:0 2px }
+#index { color:#fff5ce; font:600 13px/1.6 Arial; letter-spacing:.09em }
+#index:before { content:""; display:inline-block; width:31px; height:1px; background:#e9d19b; margin:0 13px 4px 0 }
+#where { gap:5px; font-size:15px; color:#ffe09c; font-weight:600; letter-spacing:.06em }
+h1 { font:700 clamp(30px,3.35vw,46px)/1.3 "Songti SC",STSong,"Noto Serif CJK SC",serif; letter-spacing:.05em; margin:10px 0 12px; text-wrap:balance }
+#caption { margin:0; font-size:16px; line-height:1.75; color:#fff; text-shadow:0 1px 7px #16392d; text-wrap:pretty }
+article { padding:clamp(22px,2.6vw,38px); display:flex; flex-direction:column; justify-content:center }
+article h2 { gap:9px; margin:0; font-size:20px; letter-spacing:.05em }
+article h2 svg { color:#02765d }
+article small { font-size:13px; color:#7d643d; margin-top:4px }
+dl { margin:19px 0; border-top:1px solid var(--fine); padding-top:9px }
+dl div { display:flex; justify-content:space-between; padding:7px 0; align-items:baseline; gap:10px }
+dt { color:#60766d; font-size:14px; flex-shrink:0 }
+dd { margin:0; font-weight:600; text-align:right; overflow-wrap:anywhere }
+article a { justify-content:center; padding:11px; color:#00664f; font-weight:600; background:#e8f3ec; border-radius:10px; text-decoration:none }
+article a:hover { background:#d3eade }
+nav { isolation:isolate; display:flex; justify-content:space-around; padding:26px 3% 23px; background:#fcfdf9; border-top:1px solid var(--fine) }
+nav button { flex:1; display:grid; justify-items:center; gap:8px; font-size:14px; color:#526a62; position:relative }
+nav button span { width:42px; height:42px; display:grid; place-items:center; border:1px solid #dce6dc; border-radius:50%; background:#fcfdf9 }
+nav button:not(:first-child):before { content:""; position:absolute; height:1px; background:#d6e0d9; width:100%; left:-50%; top:21px; z-index:-1 }
+nav button.done, nav button:hover,nav button[aria-current] { color:var(--pine) }
+nav button.done span { background:#e3f1e8; border-color:#badacc }
+nav button.done:before,nav button[aria-current]:not(:first-child):before { background:#81b59e }
+nav button[aria-current] { font-weight:700 }
+nav button[aria-current] span { color:#fff; background:var(--pine); border-color:var(--pine); box-shadow:0 0 0 4px #e0efe6 }
+.player { border-top:1px solid var(--fine); padding:16px 3.5%; gap:14px }
+.player button { justify-content:center; width:40px; height:40px; border:1px solid var(--fine); border-radius:12px }
+.player button:disabled { opacity:.35; cursor:default }
+.player button:enabled:hover { background:#f0f6f0 }
+#play { width:112px; height:44px; border:none; background:var(--pine); color:white; font-weight:600; font-size:14px; gap:7px; flex-shrink:0 }
+#play:hover { background:#005844 }
+#prev svg { transform:rotate(180deg) }
+#meter { flex:1; height:5px; background:#e1ebe3; border-radius:8px; overflow:hidden }
+#meter i { display:block; background:var(--pine); height:100%; transform-origin:left; transform:scaleX(0) }
+#time,footer { font-size:13px; color:#547268 }
+footer { margin:17px 4px 0 }
+@media (prefers-reduced-motion:no-preference) {
+  #backdrop img { animation:reveal .55s ease-out, approach 6s ease-out forwards; animation-play-state:running,var(--motion,paused) }
+  @keyframes reveal { from { opacity:.3 } }
+  @keyframes approach { to { transform:scale(1.045) } }
+}
+@media(max-width:960px) {
+  .scene { grid-template-columns:1.3fr 1fr }
+  article { padding:22px }
+  h1 { font-size:29px }
+  #caption { font-size:14px }
+  nav button { font-size:13px }
+}
+@media(max-width:740px) {
+  main { width:min(94vw,560px); padding:13px 0 }
+  #brand { font-size:13px; letter-spacing:0; gap:6px }
+  #brand svg { width:27px; height:27px }
+  label { font-size:0; gap:0 }
+  select { font-size:12px; padding:8px; max-width:46vw }
+  header { margin:0 2px 11px; gap:4px }
+  #journey { border-radius:17px }
+  .scene { display:block }
+  .vista { padding:20px; min-height:clamp(207px,32svh,285px) }
+  .vista:after { background:linear-gradient(120deg,#022d29a9,transparent 63%),linear-gradient(0deg,#052d26f5,transparent 72%) }
+  h1 { font-size:clamp(21px,6.5vw,30px); margin:6px 0 }
+  .overline,#where,#index { font-size:12px }
+  #caption { font-size:13px; min-height:3.25em }
+  article { padding:15px 19px; position:relative }
+  article h2 { font-size:16px }
+  article small { font-size:12px }
+  dl { margin:8px 0; padding-top:6px }
+  dt,dd { font-size:13px }
+  dl div { padding:3px 0 }
+  article a { font-size:13px; padding:9px }
+  nav { padding:17px 1% 11px }
+  nav button { font-size:12px; gap:6px }
+  nav button span { width:32px; height:32px }
+  nav button span svg { width:16px; height:16px }
+  nav button:not(:first-child):before { top:16px }
+  .player { padding:12px 4%; gap:8px }
+  .player button { width:36px; height:36px }
+  #play { font-size:13px; width:93px; height:40px }
+  #time { font-size:12px }
+  footer { display:block; font-size:12px; margin:10px 2px }
+  footer span { display:block }
+}
+@media(max-width:370px) {
+  #brand { font-size:12px }
+  select { max-width:43vw; padding:6px 4px }
+  .vista { padding:14px }
+  nav button { font-size:11px }
+  #time { display:none }
+}
+
+#cold-route { background:linear-gradient(180deg,#fffefa,#e7f5ef); }
+#cold-route .freight-view {
+  --freight-left:41.6667%;
+  --freight-right:25%;
+  margin-inline:3%;
+  height:48px;
+  --truck-size:63px;
+}
+#cold-route .freight-hamlet {width:97px;left:4%}
+#cold-route .freight-sun {width:26px;height:26px;right:11%;bottom:9px}
+#cold-route .freight-hills {mask-image:linear-gradient(90deg,transparent,#000 6% 94%,transparent)}
+#cold-route .freight-road {background:linear-gradient(90deg,transparent,#82ac99 9% 91%,transparent)}
+#cold-route:not([data-segment="transit"]) .reefer-air {display:none}
+#cold-route:not([data-segment="transit"]) .reefer-rim {animation:none}
+#cold-route[data-segment="arrived"] .freight-trail {background:#118564}
+#stages {padding-block:12px 15px;border:none}
+@media(max-width:740px){
+  #cold-route .freight-view {margin-inline:1%;height:33px;--truck-size:42px}
+  #cold-route .freight-hamlet {width:72px}
+  #cold-route .freight-sun {width:16px;height:16px}
+  #stages {padding-block:11px 8px}
+}

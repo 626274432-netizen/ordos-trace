@@ -1,0 +1,49 @@
+.cp-assay-tabs,.cp-assay-tabs>div,.ac-signature,.ac-detail summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cp-assay-tabs{margin-bottom:4px;flex-wrap:wrap}
+.cp-assay-tabs>b{font-size:14px;font-weight:650;overflow-wrap:anywhere}
+.cp-assay-tabs>div{background:#edf2ec;border-radius:11px;padding:3px;gap:1px}
+.cp-assay-tabs button{padding:7px 12px;border-radius:8px;color:#49655b;font-size:13px;font-weight:650;background:transparent;border:0;min-height:32px}
+.cp-assay-tabs button[aria-pressed=true]{background:#106653;color:white;box-shadow:0 1px 3px #0b3b3328}
+.cp-grid .cp-lab .cp-ref small{font-variant-numeric:tabular-nums;line-height:1.6}
+.cp-grid .cp-lab .cp-pair{flex-wrap:wrap;gap:5px 14px}
+.cp-lab .cp-readings .cp-measure{font-variant-numeric:tabular-nums}
+.cp-lab .cp-readings .cp-pairBars{padding-right:36px}
+.cp-lab .cp-readings .cp-measure>div:first-child{width:66px}
+dialog.ac-dialog{width:min(94vw,480px);max-width:94vw;max-height:92dvh;scrollbar-width:thin;background:#fffef8}
+.ac-dialog .cp-title{z-index:3}
+.ac-dialog .ac-paper{padding:16px 20px 21px}
+.ac-cover{background:linear-gradient(90deg,#0b392f 36%,#0b392fe8 43%,#0b392f35 60%,#102e2200 80%),var(--portrait) right 9%/64% auto no-repeat,#0b392f;color:#fffae8;border-radius:15px;padding:17px 16px;overflow-wrap:anywhere}
+.ac-cover[data-k="1"],.ac-cover[data-k="3"]{background:linear-gradient(90deg,#0b392f 45%,#0b392fd6 49%,#0b392f21 61%,transparent 74%),var(--portrait) 124% 9%/64% auto no-repeat,#0b392f}
+.ac-cover span{font-size:12px;color:#fde5aa;letter-spacing:.05em}
+.ac-cover b{font-size:13px;font-weight:550}
+.ac-paper .ac-cover h2{font-size:clamp(19px,5.7vw,24px);color:inherit;margin:7px 0 5px;letter-spacing:.035em;text-shadow:0 1px 5px #183b2b}
+.ac-signature{justify-content:flex-start;gap:10px;margin:15px 2px;color:#0b6553}
+.ac-signature strong{font-size:14px}
+.ac-signature small span{display:inline-block;max-width:100%;margin-right:9px}
+.ac-signature small{display:block;overflow-wrap:anywhere;font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums;color:#547368;line-height:1.55}
+.ac-paper .ac-findings{background:#edf5ed;padding:12px 14px;border-radius:12px}
+.ac-paper .ac-findings b{font-size:14px;color:#195645}
+.ac-paper .ac-findings p{font-size:13px;line-height:1.7;margin:4px 0 0;color:#36574a}
+.ac-paper .ac-table{display:table;table-layout:fixed;border-collapse:collapse;width:100%;border:none;border-radius:0;overflow:visible;margin:13px 0 14px;background:transparent}
+.ac-table caption{text-align:left;color:var(--cp-deep);font-size:15px;font-weight:700;margin:0 0 8px}
+.ac-paper .ac-table th,.ac-paper .ac-table td{text-align:center;word-break:normal;line-height:1.4;vertical-align:middle;font-variant-numeric:tabular-nums;padding:7px 5px;border:0;border-bottom:1px solid #e1e9dd}
+.ac-paper .ac-table th:first-child{text-align:left;width:29%}
+.ac-paper .ac-table thead th{font-size:12px;color:#6a572c;background:#faf2dd}
+.ac-paper .ac-table thead th:nth-child(2){color:#135946;background:#dfeee3}
+.ac-paper .ac-table tbody td:nth-child(2){background:#eef6ef}
+.ac-paper .ac-table tbody th{font-weight:600;color:#23493e}
+.ac-table th small{font-size:10px;font-weight:500;display:block;color:#577166}
+.ac-paper .ac-table td{font-size:16px;color:#5d5238}
+.ac-paper .ac-detail{padding:0 10px;margin-top:8px;border-color:#e2e9e0;background:#f9faf5}
+.ac-detail summary{list-style:none;min-height:44px;cursor:pointer;font-weight:650;font-size:14px;color:#126554}
+.ac-detail summary::-webkit-details-marker{display:none}
+.ac-detail[open] summary svg{transform:rotate(180deg)}
+.ac-detail .kv{margin:0;gap:10px;padding:6px 0;font-size:13px}
+.ac-detail .kv b{text-align:right;overflow-wrap:anywhere}
+.ac-detail>div{padding:0 2px 10px}
+.ac-paper .ac-detail p{font-size:13px;margin:7px 0 0}
+.ac-paper .cp-notice{margin:13px 0 0;line-height:1.6;font-size:12px;color:#6b532e;background:#fcf2dc;padding:10px 12px;border-radius:10px}
+.ac-paper .ac-warning{margin-top:10px;color:#9e421f;font-weight:600}
+@media(max-width:420px){.ac-dialog .ac-paper{padding:13px 14px 16px}.ac-dialog .cp-title{padding:11px 15px}.ac-signature{margin:12px 1px}.ac-paper .ac-table th,.ac-paper .ac-table td{padding:6px 3px}}
+@media(prefers-reduced-motion:reduce){.cp-readings .cp-pairBars i{animation:none}}
+

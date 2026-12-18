@@ -1,0 +1,244 @@
+/* Same type, materials and selection affordances for the working views. */
+.workspace .work-ledger,.workspace.saleDetail,.salesGrid,.hd-cols {scroll-margin-top:18px}
+.work-ledger,.buyer-contacts {font-variant-numeric:tabular-nums}
+.work-ledger .head {flex-wrap:wrap;gap:12px}
+.work-ledger .head .search {background:#fffefa;border:1px solid #d9e4d9;max-width:100%}
+.work-ledger .head .search input {min-width:0}
+.ledger-identity{display:inline-flex;align-items:center;gap:10px;font-weight:650;color:#103e35;vertical-align:middle}
+.ledger-identity img {width:35px;height:35px;object-fit:cover;object-position:65% 40%;border-radius:10px}
+.ledger-filters,.op-regions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.ledger-filters button,.op-regions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:35px;background:#edf4ee;color:#335c50;border:1px solid transparent;font-size:13px;border-radius:10px;padding:6px 12px;transition:background-color .18s,color .18s}
+.ledger-filters b{color:#126654;font:650 14px/1.2 Arial,sans-serif}
+.ledger-filters button:hover,.op-regions button:hover{border-color:#91baac}
+.ledger-filters [aria-pressed=true],.op-regions [aria-pressed=true]{background:#0c5748;color:#fffdf4}
+.ledger-filters [aria-pressed=true] b{color:#ffe3a8}
+.workspace .work-ledger {background:linear-gradient(145deg,#fffefa 20%,#f6f8f2);border:1px solid #e0e6db}
+.workspace .work-ledger th{color:#346657;background:#e7f0e8}
+.workspace .work-ledger td{font-variant-numeric:tabular-nums}
+@container (min-width:1081px){
+ .workspace .work-ledger td{background:#fffefa}
+ .workspace .work-ledger tr:nth-child(even) td{background:#f8faf6}
+ .workspace .work-ledger tr:hover td{background:#fff5de}
+ .workspace.r1 .work-ledger td,.workspace.r1 .work-ledger th{padding-inline:8px}
+ .workspace.r1 .work-ledger td:nth-child(3){white-space:normal;max-width:155px;overflow-wrap:anywhere}
+}
+@container (max-width:1080px){
+ .work-ledger .batchRecords tr{background:#fffefa;border:1px solid #dce7dc;border-radius:13px;padding:12px 14px 6px}
+ .work-ledger .batchRecords tr+tr{margin-top:8px}
+ .work-ledger .batchRecords tr.expanded{border-color:#95c5ae;box-shadow:inset 3px 0 #118064}
+ .work-ledger .batchRecords td:last-child{border-top:1px dashed #dce6db;margin-top:6px;padding-top:4px}
+}
+@media(max-width:620px){
+ .ledger-filters{gap:4px}
+ .ledger-filters button{flex:auto;font-size:12px;padding:6px;gap:4px}
+ .workspace .work-ledger .head .search{width:100%}
+ .workspace .work-ledger .head .search input{width:100%}
+ .ledger-identity{gap:6px}
+ .ledger-identity img{width:30px;height:30px;border-radius:8px}
+}
+/* Operations: three tasks share their entity photos, city marks are device states. */
+.op-cover:before{background:linear-gradient(92deg,#062e27f2,#063a32ab 26%,#123c2712 73%,#0c332e63)}
+.op-cover h2{margin:10px 0 15px}
+.op-metrics{display:flex;align-items:center;color:#fff6db}
+.op-metrics>*{display:block;text-align:left;font-size:13px;font-weight:500;color:#eaf2e6;line-height:1.3}
+.op-metrics>*+*{border-left:1px solid #f9ecc942;padding-left:clamp(12px,1.5vw,26px);margin-left:clamp(12px,1.5vw,26px)}
+.op-metrics b{display:block;font:650 24px/1.15 Arial,sans-serif;color:#ffebbc;margin-top:4px}
+.op-metrics small{font-size:13px;font-weight:500}
+.op-metrics button:hover{color:#ffe1a0}
+.op-hub{background:transparent;border:none;overflow:visible;box-shadow:none}
+.op-hub .op-cover{border-radius:18px;overflow:hidden;padding-block:25px}
+.op-hub .op-quick{padding:0;margin-top:14px;gap:14px}
+.op-hub .op-job{margin:0;isolation:isolate;position:relative;overflow:hidden;padding:18px;gap:14px 11px;border-radius:15px;border:1px solid #dee5d8;background:linear-gradient(110deg,#fffef9,#ecf4ea)}
+.op-job:before{content:"";z-index:-1;position:absolute;inset:0 0 0 45%;background:var(--job-pic) 68% 52%/cover;opacity:.82;mask-image:linear-gradient(90deg,transparent,#0002 25%,#000b 70%,#000 100%);transition:scale .35s}
+.op-job:hover:before{scale:1.05}
+.op-job-0{--job-pic:url('meadow/plant.jpg')}
+.op-job-1{--job-pic:url('meadow/retail.jpg')}
+.op-job-2{--job-pic:url('meadow/dunes-small.jpg')}
+.op-hub .op-job-2{background:#fffcf1}
+.op-job>i{border:1px solid #08745d14}
+.op-hub .op-job p{color:#33564a}
+.op-regions {margin:0 0 17px}
+.op-regions button{background-color:#fffefa;border-color:#e0e7dc;min-height:36px}
+.op-regions button[aria-pressed=true]{background:#0c5748;border-color:transparent;color:white}
+.op-pair{display:inline-flex;gap:3px}
+.op-pair i{border-radius:50%;width:7px;height:7px;background:#55aa88}
+.op-pair i.fault{background:#cf4d34;box-shadow:0 0 0 2px #ee917033}
+.op-regions [aria-pressed=true] .op-pair i{outline:1px solid #ffffff80}
+.cold-point{cursor:crosshair;outline:none}
+.cold-point .cold-reading{visibility:hidden}
+.plot .cold-point:hover .cold-reading,.plot:not(:has(.cold-point:hover)) .cold-point:focus .cold-reading{visibility:visible}
+@media(max-width:1090px){.op-job:before{inset-inline-start:58%}.op-quick .actions button{padding-inline:8px}}
+@media(max-width:960px){
+ .op-hub .op-quick{gap:8px}
+ .op-hub .op-job{padding:13px 16px}
+ .op-job:before{opacity:.35;inset-inline-start:48%}
+ .op-regions{gap:5px}
+ .op-regions button{padding-inline:8px;gap:5px}
+}
+@media(max-width:620px){
+ .op-hub .op-cover{padding:18px}
+ .op-hub .op-cover>div{width:100%}
+ .op-hub .op-cover .light{position:absolute;right:12px;top:12px}
+ .op-hub .op-cover:before{background:linear-gradient(97deg,#032c26ed,#04392ead 67%,#062e244d)}
+ .op-cover h2{font-size:25px;margin:10px 0 13px}
+ .op-metrics>*{font-size:12px}
+ .op-metrics b{font-size:20px}
+ .op-metrics small{font-size:12px}
+ .op-hub .op-job{padding:13px 11px;gap:8px}
+ .op-hub .op-job p{max-width:calc(100% - 5px)}
+ .op-regions button{flex:auto;font-size:12px}
+ .op-pair i{width:6px;height:6px}
+}
+/* Orchard list and availability map. */
+#insights .buyer-contacts{background:linear-gradient(145deg,#fffffb,#f2f6eb)}
+#insights .trade-house {overflow:hidden;gap:0;padding:0;background:#fffefa;border-color:#dce5d8}
+#insights .trade-house.trading{border-color:#afcfbf;background:#f5fcf6}
+#insights .trade-owner{position:relative;isolation:isolate;padding:16px 14px;gap:10px;background:linear-gradient(90deg,#f8fbf6,#f6f4e8)}
+#insights .trade-owner:before{content:"";position:absolute;inset:0 0 0 42%;background:var(--flock) 66% 34%/cover;z-index:-1;opacity:.26;mask-image:linear-gradient(90deg,transparent,#000b 65%,#000);transition:opacity .28s}
+#insights .trade-owner:hover:before{opacity:.46}
+#insights .trade-owner>span:nth-child(2){flex:1}
+#insights .trade-owner>.herd-count{text-align:right;margin-left:auto;font-size:14px;white-space:nowrap;font-weight:660;text-shadow:0 1px 3px #fff}
+#insights .trade-owner>.herd-count small{display:block;font-size:12px;color:#395e53;font-weight:480;margin:3px 0 0}
+#insights .trade-owner>svg:last-child{margin:0}
+#insights .trade-house .between{padding:5px 15px;margin:0}
+#insights .trade-house .between small{font-size:13px}
+#atlas .supply-quiet{display:grid;gap:6px;justify-items:start;background:linear-gradient(100deg,#093f36ed 10%,#113f3493),url('meadow/steppe.jpg') 69% center/cover;color:#fff9e6;border-radius:12px;padding:19px 16px;margin:14px 0}
+#atlas .supply-quiet span{font-size:13px;line-height:1.6;color:#fffefa}
+#atlas .supply-quiet svg{color:#ffdf9c}
+#atlas .supplyLot {position:relative;isolation:isolate;border-radius:12px;overflow:hidden;background:#f3f8f1;border:1px solid #dce9de;padding:11px;margin-top:9px;gap:6px}
+#atlas .supplyLot:before{content:"";position:absolute;inset:0 0 0 53%;background:var(--flock) 65% 35%/cover;opacity:.36;mask-image:linear-gradient(90deg,transparent,black);z-index:-1}
+@media(max-width:700px){
+ #insights .trade-house{display:flex}
+ #insights .trade-house .between{flex-direction:row;border-top:1px solid #e6ebdf}
+ #insights .trade-owner{padding:12px;gap:7px}
+ #insights .trade-owner>.herd-count{white-space:normal;max-width:37%}
+ #insights .trade-owner>.person-seal{width:37px;height:37px}
+}
+@media(prefers-reduced-motion:reduce){
+ .op-job:before,#insights .trade-owner:before,.op-regions button,.ledger-filters button{transition:none}
+}
+
+
+/* Map readouts. The line length encodes total volume, the fill its received share. */
+#atlas .scene .east.panel{background:linear-gradient(180deg,#fffefad8,#fffefb 170px,#fffefa),url('meadow/steppe.jpg') 66% -30px/auto 205px no-repeat}
+#atlas .scene .market-side.panel {background:linear-gradient(180deg,#fffaf0bc,#fffef9 135px,#fffefa),url('meadow/dunes-small.jpg') 58% -42px/auto 218px no-repeat}
+#atlas .scene .east .totalRow{background:linear-gradient(90deg,#073e34eb,#0c513eaf,#093b30ed),url('meadow/steppe.jpg') center 60%/cover}
+#atlas .scene .markets .territory .stripe{height:6px;margin:6px 0 5px}
+#atlas .scene .markets .territory .stripe i{background:#e9ac51!important;overflow:hidden}
+#atlas .map-signed{display:block;height:100%;background:linear-gradient(90deg,#08745b,#54ac90)}
+#atlas .east .await-receipt{color:#9a5511;font-weight:620}
+#atlas .map-shipments{color:#597066;line-height:1.35}
+#atlas .market-side .areaSummary,#atlas .region-side .areaSummary {background:linear-gradient(95deg,#0b443cee,#115449a8),url('meadow/steppe.jpg') 62% 57%/cover;flex-wrap:wrap}
+#atlas .areaSummary b{color:#ffdf95}
+#atlas .areaSummary small{color:white}
+#atlas .farmInfo .map-ranch {padding:17px; margin:10px 0 0;border-radius:12px;background:linear-gradient(95deg,#073c34eb,#103f388a),url('meadow/trade.jpg') 72% 50%/cover}
+#atlas .map-ranch h2,#atlas .map-ranch p{color:#fffff4}
+#atlas .map-ranch .goldTag{color:#ffe3a6;margin:0 0 7px}
+#atlas .market-side .farmRow:has(.await-receipt){background:linear-gradient(90deg,#f7cc631c,transparent)}
+@media(min-width:1021px){
+ #atlas .scene .markets .territory{min-height:61px;padding:4px 0}
+ #atlas .scene.compact .markets .territory{min-height:67px}
+}
+@media(min-width:1021px) and (max-height:890px){
+ #atlas .scene:not(.compact,.retail) .markets .map-shipments{display:none}
+ #atlas .scene:not(.compact,.retail) .markets .territory{min-height:47px}
+}
+@media(max-width:625px){
+ #atlas .market-side .map-shipments{font-size:11px;gap:3px;flex-wrap:wrap}
+ #atlas .market-side .map-shipments span:last-child:not(.await-receipt){display:none}
+ #atlas .scene .markets .territory{min-height:70px}
+}
+@media(max-width:360px){#atlas .scene .rankList.markets{grid-template-columns:1fr}}
+/* Tap a delivery to inspect its original record. */
+.op-metrics button{padding:0;position:relative}
+.op-metrics button+button{padding-left:clamp(12px,1.5vw,26px)}
+.op-metrics button:after{content:"›";position:absolute;margin-left:5px;top:-2px;color:#f2d590;font-size:14px;left:100%}
+.op-shipments .op-shipment{width:100%;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 0;text-align:left;border-bottom:1px solid #ddeae2;line-height:1.5}
+.op-shipment small{display:block;font-weight:400;color:var(--muted)}
+.op-shipments .op-shipment:hover{background:#f4f8ee}
+.op-shipments .head{margin:15px 0 6px}
+.op-shipments .head:first-child{margin-top:0}
+@media(max-width:550px){
+ .op-shipments .op-shipment{grid-template-columns:1fr auto auto;gap:4px 7px}
+ .op-shipments .op-shipment>span:nth-child(2){grid-column:1/-1;grid-row:2;font-size:13px}
+ .op-shipment small{display:inline;margin-left:10px}
+}
+/* Consumer record: grazing, assessment and the two legs of cold transport. */
+.cp-story .cp-grid .cp-farm {background:linear-gradient(180deg,#062f28dd 0%,#062e26a8 46%,#082f29ee 87%),url('meadow/steppe.jpg') 65% 64%/cover;color:#fff9e9;border-color:#184c3f}
+.cp-story .cp-grid .cp-farm .cp-label :is(h2,.link),.cp-grid .cp-farm .cp-counts>div,.cp-grid .cp-farm p,.cp-grid .cp-farm .cp-dates,.cp-grid .cp-farm .cp-dates time{color:#f7faef}
+.cp-grid .cp-farm .cp-label i,.cp-grid .cp-farm .cp-counts b,.cp-story .cp-farm .cp-scales summary{color:#ffdc93}
+.cp-grid .cp-farm .cp-ratio{background:#ffd38b}
+.cp-grid .cp-farm .cp-ratio i{background:#74e1b5}
+.cp-grid .cp-farm .cp-counts svg{display:block;margin:0 auto 4px;color:#ffdf9e}
+.cp-grid .cp-farm .cp-counts>div:first-child svg{color:#76edc0}
+.cp-grid .cp-farm .cp-counts>div{width:33%}
+.cp-grid .cp-farm .cp-counts>div+div{border-left:1px solid #e6e9d22e}
+.cp-grid .cp-farm .cp-open{background:#fff1ce;color:#204737}
+.cp-grid .cp-farm .cp-open:hover{background:#ffdfa2}
+.cp-grid .cp-lab{background:radial-gradient(ellipse at 105% 4%,#f5e4bf66,transparent 65%),#fffef8}
+.cp-grid .cp-lab .cp-ref{background:#f7f1e2;border:1px solid #e8d8b880;border-radius:10px;padding:9px 10px}
+.cp-story .cp-lab .cp-pairBars>div{border-radius:3px;background:#e1e9d980}
+.cp-story .cp-grid .cp-travel{background:linear-gradient(#fffdf3ca,#fffefb 132px),url('meadow/dunes-small.jpg') center 65%/cover}
+.cp-story .cp-grid .cp-transit {display:flex;gap:7px;margin:11px 0}
+.cp-transit>div{flex:1;border-radius:10px;background:#eef5ef;padding:8px 10px}
+.cp-transit b,.cp-transit span{display:block;color:#185849;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
+.cp-transit span{font-size:12px;color:#496d63}
+.cp-story .cp-farm .cp-scales{color:#fffcf2;background:#0b372ec4;border-color:#deead744}
+.cp-story .cp-farm .cp-scales :is(span,small,strong,b){color:#f2f7ea}
+.cp-story .cp-travel .cp-cold-line{flex-wrap:wrap}
+.cp-story .cp-travel .cp-open:hover,.cp-story .cp-lab .cp-open:hover{background:#d7eadf}
+@container(max-width:370px){
+ .cp-story .cp-farm .cp-counts b{font-size:20px}
+ .cp-transit>div{padding:6px}
+}
+/* Handover/read-only lot label. */
+.lot-check .lc-trio{justify-content:stretch;grid-template-columns:1.15fr .88fr 1.22fr;gap:7px}
+.lot-check .lc-trio>div{padding:10px 9px;background:#eef5ec;border-radius:11px;overflow-wrap:anywhere;line-height:1.45}
+.lot-check .lc-trio svg{display:block;margin:0 0 7px;color:#157465}
+.lot-check .lc-trio>div:last-child{background:#fff1d8;color:#805427}
+.lot-check .lc-trio>div:last-child :is(b,svg){color:#8c5315}
+.lc-pasture{margin:12px 0 8px;border-radius:12px;padding:14px 16px;background:linear-gradient(90deg,#073c33f5 4%,#10493dec 33%,#12473629 73%),var(--pasture-photo) 68% 33%/cover;color:#fff4d9}
+.lc-pasture span{display:flex;align-items:center;gap:5px;font-size:12px}
+.lc-pasture b{margin-top:5px;display:block;font:650 20px/1.5 "Songti SC",STSong,serif}
+@container(max-width:460px){
+ .lot-check .lc-trio{gap:4px}
+ .lot-check .lc-trio>div{padding:9px 6px}
+ .lot-check .lc-trio b{font-size:clamp(12px,3.43cqw,16px)}
+}
+@container(max-width:350px){
+ .lot-check .lc-trio{grid-template-columns:auto auto minmax(0,1fr)}
+}
+
+#atlas .scene .east.panel {background-size:auto, max(100%,345px) auto}
+#atlas .scene .market-side.panel {background-size:auto, max(100%,360px) auto}
+.work-ledger .head .search {border:0;background:none}
+.op-metrics button{padding-right:12px}
+.op-metrics button:after{left:auto;right:0;margin:0}
+@media(max-width:475px){
+ .op-metrics button+button{margin-left:8px;padding-left:9px}
+ .op-metrics button{padding-right:9px}
+ .op-metrics button:after{top:0}
+ .op-metrics button:focus-visible{outline-offset:2px}
+ .workspace.r2 .ledger-filters,.workspace.r1 .ledger-filters{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+}
+@media(max-width:365px){
+ #insights .saleDetail .work-ledger .head h3{font-size:16px;letter-spacing:0}
+ .op-metrics button+button{margin-left:6px;padding-left:6px}
+ .op-metrics b{font-size:18px}
+}
+.work-ledger .head .search {width:min(284px,100%)}
+.work-ledger .head .search input{width:100%}
+.roster-more{display:none}
+.op-grid .op-card[data-op-state=normal]:not([hidden]):only-child{grid-column:1/-1}
+@media(min-width:360px) and (max-width:620px){
+ .op-grid:not(:has(.op-card[data-op-state=normal]:not([hidden]) ~ .op-card[data-op-state=normal]:not([hidden]))) .op-card[data-op-state=normal]{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .roster-more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#edf4ec;color:#126151;font-size:13px;min-height:39px;margin-top:9px;border-radius:10px}
+ .roster-more[aria-expanded=false] span:nth-child(2),.roster-more[aria-expanded=true] span:first-child{display:none}
+ .roster-more[aria-expanded=true] svg{transform:rotate(180deg)}
+ #insights .buyer-contacts .trade-house.trading{order:-1}
+ #insights .buyer-contacts .trade-contacts:not(.roster-open) .trade-house:nth-child(n+4):not(.trading),
+ .work-ledger .batchRecords:not(.roster-open):has(+ .roster-more) tr:nth-child(n+5){display:none}
+}
+@media(max-width:520px){#atlas .scene.compact[data-region="150000"]{--map-height:clamp(390px,109vw,512px)}}

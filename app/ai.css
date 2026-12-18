@@ -1,0 +1,30 @@
+#modal.grass-dialog{width:min(540px,94vw);color:#113f36;background:#fffef9;border:1px solid #e5e4d5}
+.grass-dialog .popBody{padding:18px 22px 15px}
+.ai-compose{display:grid;gap:11px;font-size:15px}
+.ai-compose button{font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:13px;min-height:42px;transition:background .18s,box-shadow .18s}
+.ai-compose button:hover{box-shadow:0 4px 15px #043d3520}
+.ai-compose button:disabled{cursor:wait;opacity:.6}
+.ai-compose :focus-visible{outline:3px solid #cd8d31;outline-offset:2px}
+.ai-audio{display:flex;gap:10px}
+.ai-audio .ai-mic{min-height:68px;flex:1;background:linear-gradient(110deg,#0b493d,#106e59);color:white;border:none;font-size:18px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.ai-audio .ai-file{display:none}
+.ai-audio .ai-import{background:#edf5ee;border:1px solid #d5e6db;padding:0 15px;color:#195b4a;font-weight:600}
+.ai-mic[aria-pressed=true]{background:#9a4522}
+.ai-energy{display:flex;align-items:center;gap:3px;margin-left:8px}
+.ai-energy i{width:3px;background:#fee1a0;border-radius:8px}
+.ai-mic[aria-pressed=true] i{animation:grass-wave .65s ease-in-out infinite alternate}
+@keyframes grass-wave{to{transform:scaleY(.25)}}
+.ai-compose .ai-hint,.ai-label small,.ai-compose .ai-foot{color:#556e62;font-size:13px;line-height:1.5;font-weight:400}
+.ai-compose .ai-hint{margin:-3px 0 5px}
+.ai-compose .ai-error{color:#9f401b}
+.ai-label{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700}
+.ai-compose textarea.ai-input{font:inherit;line-height:1.65;box-sizing:border-box;width:100%;padding:12px;border:1px solid #b2cfc1;background:white;color:#113f36;min-height:104px;max-height:28vh;border-radius:12px;resize:vertical;margin:0}
+.ai-samples{display:grid;gap:5px;margin:1px 0 4px}
+.ai-samples strong{font-size:13px;color:#8c6327}
+.ai-samples .ai-example{text-align:left;color:#325d4c;line-height:1.5;background:#f3f5ed;border:0;padding:7px 11px;justify-content:space-between;font-size:14px;white-space:normal;border-radius:9px}
+.ai-example svg{flex-shrink:0}
+.ai-compose .ai-analyze{font-weight:700;background:#06765d;color:white;border:none;min-height:48px;font-size:16px}
+.ai-compose .ai-foot{margin:-3px 0 0;text-align:center;font-size:12px}
+@media(max-width:520px){.grass-dialog .popBody{padding:14px}.ai-compose{gap:9px}.ai-audio .ai-import{padding:0 11px}.ai-energy{margin-left:0}.ai-label small{font-size:12px}.ai-compose textarea.ai-input{font-size:16px}.ai-audio .ai-mic{font-size:16px;min-height:58px}}
+@media(prefers-reduced-motion:reduce){.ai-mic[aria-pressed=true] i{animation:none}}
+

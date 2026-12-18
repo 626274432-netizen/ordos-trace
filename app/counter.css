@@ -1,0 +1,213 @@
+#sheepCounter {
+  width: min(510px, 95vw);
+  overscroll-behavior: contain;
+  background: #fffefa;
+  color: #073c34;
+  --port-pad: clamp(15px, 4.5vw, 24px);
+}
+#sheepCounter [hidden] {
+  display: none !important;
+}
+#sheepCounter .popHead {
+  background: #fffefa;
+  padding: 16px var(--port-pad);
+}
+#sheepCounter .popHead h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font:
+    700 21px/1.35 "Songti SC",
+    STSong,
+    serif;
+}
+#sheepCounter .popHead h3 svg {
+  color: #08745d;
+}
+#sheepCounter .x {
+  width: 36px;
+  height: 36px;
+}
+#sheepCounter button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.port-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--port-pad);
+  gap: 16px;
+}
+.port-status {
+  display: grid;
+  padding: 15px 17px;
+  gap: 7px;
+  border-radius: 14px;
+  border: 1px solid #eee3c8;
+  background: linear-gradient(108deg, #fbf3dc, #fcf9ed);
+}
+.port-status.connected {
+  border-color: #dceade;
+  background: #eff8f0;
+}
+.port-status b {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.port-status b:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 11px 2px 3px;
+  background: #d7921d;
+  box-shadow: 0 0 0 4px #e7a1382b;
+}
+.port-status.connected b:before {
+  background: #09855c;
+  box-shadow: 0 0 0 4px #09855c22;
+}
+.port-status span,
+.port-message {
+  color: #536359;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.port-message.port-error {
+  color: #994419;
+}
+.port-head,
+.port-kind,
+.port-source,
+.port-review label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.port-head b {
+  font-size: 15px;
+}
+.port-kind {
+  border-radius: 12px;
+  background: #ecf2ee;
+  padding: 3px;
+  gap: 3px;
+}
+.port-kind button {
+  padding: 0 clamp(11px, 4vw, 22px);
+  min-height: 40px;
+  border-radius: 9px;
+  color: #4c6359;
+  font-weight: 600;
+}
+.port-kind button[aria-pressed="true"] {
+  background: white;
+  color: #086849;
+  box-shadow: 0 1px 5px #0c493224;
+}
+.port-kind button[aria-pressed="true"]:before {
+  content: "✓";
+  width: 15px;
+  height: 15px;
+  line-height: 15px;
+  font-size: 10px;
+  background: #08745d;
+  color: white;
+  border-radius: 50%;
+}
+.port-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.port-sources button {
+  min-height: 77px;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 600;
+  color: #10634e;
+  background: #f2f8f3;
+  border: 1px solid #cce0d3;
+  border-radius: 13px;
+}
+.port-sources button:hover:not(:disabled) {
+  color: #06523e;
+  background: #e0f3ea;
+  border-color: #97c2ae;
+}
+.port-preview {
+  min-width: 0;
+}
+.port-screen {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0e2d24;
+}
+.port-screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 35dvh;
+  object-fit: contain;
+}
+.port-source {
+  font-size: 13px;
+  color: #53685c;
+  margin-top: 4px;
+}
+.port-source button {
+  min-height: 35px;
+  color: #086852;
+  flex-shrink: 0;
+}
+.port-source span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#sheepCounter .btn {
+  min-height: 46px;
+  font-size: 15px;
+}
+#sheepCounter .link {
+  min-height: 38px;
+}
+.port-review {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  background: #edf4eb;
+  border-radius: 12px;
+}
+.port-review label {
+  justify-content: center;
+  font-weight: 600;
+}
+.port-review input {
+  width: 100px;
+  height: 42px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #bdd4c3;
+  background: white;
+  border-radius: 8px;
+}
+@media (max-width: 360px) {
+  .port-body {
+    gap: 12px;
+  }
+  .port-kind button {
+    padding: 0 11px;
+  }
+  .port-sources button {
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #sheepCounter[open] {
+    animation: none;
+  }
+}

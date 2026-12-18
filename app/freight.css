@@ -1,0 +1,143 @@
+.freight-view {
+  --truck-size: clamp(53px, 5.3vw, 76px);
+  --freight-left: 50%;
+  --freight-right: 10%;
+  position: relative;
+  height: 66px;
+  pointer-events: none;
+  isolation: isolate;
+}
+.freight-sun {
+  position: absolute;
+  width: 39px;
+  height: 39px;
+  bottom: 14px;
+  right: 12%;
+  border-radius: 50%;
+  background: linear-gradient(#f4d291, #fff0cc);
+  box-shadow:
+    0 0 0 6px #efd69931,
+    0 0 0 11px #efd69921;
+}
+.freight-hills {
+  position: absolute;
+  inset: auto 0 1px;
+  width: 100%;
+  height: 100%;
+  opacity: 0.56;
+}
+.freight-hamlet {
+  position: absolute;
+  width: 136px;
+  bottom: 2px;
+  left: 7%;
+}
+.freight-road {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: linear-gradient(to right, #77ae94, #11664f 47%, #85ae8f);
+  border-radius: 4px;
+}
+.freight-trail {
+  position: absolute;
+  inset: 0 var(--freight-right) 0 var(--freight-left);
+  background: repeating-linear-gradient(90deg, #d6ad63 0 8px, #ffefc9 8px 13px);
+}
+.freight-marker {
+  position: absolute;
+  inset: 0;
+  transform: translateX(var(--travel, 0%));
+}
+.freight-marker svg.reefer {
+  display: block;
+  position: absolute;
+  width: var(--truck-size);
+  height: auto;
+  left: 0;
+  bottom: 2px;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 2px 1px #1a4b361c);
+}
+[data-freight="complete"] .reefer-air,
+[data-freight="waiting"] .reefer-air,
+[data-freight="paused"] .reefer-air {
+  display: none;
+}
+[data-freight="complete"] .freight-marker {
+  --travel: 100%;
+}
+[data-freight="paused"] .freight-marker {
+  --travel: 50%;
+  filter: grayscale(0.9);
+}
+[data-freight="pending"] .freight-marker {
+  --travel: 58%;
+}
+:is([data-freight="waiting"], [data-freight="paused"]) .freight-trail {
+  background: repeating-linear-gradient(90deg, #8caba0 0 8px, #e5efe6 8px 13px);
+}
+[data-freight="complete"] .freight-trail {
+  background: #118564;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-freight="pending"] .freight-marker {
+    animation: freight-drive 6.4s linear infinite;
+  }
+  [data-freight="pending"] .reefer-rim,
+  [data-freight="replay"] .reefer-rim {
+    animation: freight-wheel 0.7s linear infinite;
+    animation-play-state: var(--motion, running);
+  }
+  @keyframes freight-wheel {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes freight-drive {
+    0%,
+    5%,
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    88%,
+    94% {
+      transform: translateX(100%);
+      opacity: 1;
+    }
+    97% {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    97.5% {
+      transform: translateX(0);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 740px) {
+  .freight-view {
+    --truck-size: 45px;
+    height: 48px;
+  }
+  .freight-hamlet {
+    width: 93px;
+    left: 3%;
+    bottom: 1px;
+  }
+  .freight-sun {
+    width: 25px;
+    height: 25px;
+    right: 13%;
+    bottom: 10px;
+  }
+}
+.stop-drive .freight-marker {
+  opacity: 1 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .freight-view .reefer-air {
+    display: none;
+  }
+}

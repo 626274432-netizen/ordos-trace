@@ -1,0 +1,362 @@
+/* A compact, read-only receiving slip, shared by the camera link and preview. */
+body:has(#app > .lot-check) {
+  min-height: 100svh;
+  background: linear-gradient(155deg, #dfece6 0%, #f6f4ed 65%);
+}
+.lot-check,
+.lot-missing {
+  color: #113f36;
+  margin: auto;
+  max-width: 620px;
+  background: #f4f5ee;
+  container-type: inline-size;
+  font-variant-numeric: tabular-nums;
+}
+.lot-missing {
+  width: min(90%, 430px);
+  text-align: center;
+  margin: 14vh auto;
+  border: 1px solid #dbe6de;
+  border-radius: 18px;
+  padding: 32px 24px;
+  background: white;
+}
+.lot-missing h2 {
+  margin: 13px 0 6px;
+}
+.lot-missing p {
+  color: #476860;
+  margin-bottom: 20px;
+}
+#app > .lot-check {
+  box-shadow: 0 15px 60px #0b3b2e18;
+}
+@media (min-width: 660px) {
+  body:has(#app > .lot-check) {
+    padding: 22px 0;
+  }
+  #app > .lot-check {
+    border-radius: 22px;
+    overflow: hidden;
+  }
+}
+.lc-stop {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #a83f2b;
+  color: #fff;
+  padding: 14px 18px;
+  font-weight: 600;
+}
+.lc-cover {
+  color: #fff9eb;
+  padding: 18px 6% 42px;
+  background:
+    linear-gradient(92deg, #063d35fa 0%, #044238c9 42%, #07382e28 96%),
+    linear-gradient(0deg, #0d3a2fc9, transparent 70%),
+    url(/ordos-trace/app/meadow/plant.jpg) 64% 52% / cover;
+}
+.lc-brand,
+.lc-id,
+.lc-title,
+.lc-serial,
+.lc-form > div,
+.lc-file summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lc-brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.lc-brand svg {
+  width: 28px;
+  height: 28px;
+}
+.lc-brand span {
+  margin-left: auto;
+  color: white;
+  background: #0c362fbc;
+  border: 1px solid #ffffff55;
+  font-size: 11px;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+.lc-cover h1 {
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  margin: 21px 0 0;
+  color: #ffe0a0;
+}
+.lc-id {
+  font:
+    700 clamp(32px, 9cqw, 45px)/1.2 Arial,
+    sans-serif;
+  letter-spacing: 0.035em;
+  gap: 14px;
+}
+.lc-id span {
+  font:
+    600 13px/1.6 "PingFang SC",
+    sans-serif;
+  padding: 3px 10px;
+  color: #fff2ce;
+  border-radius: 8px;
+  border: 1px solid #ffe1a472;
+  background: #163f37b3;
+}
+.lc-body {
+  padding: 0 3.6% 20px;
+  margin-top: -23px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 100%;
+}
+.lc-ticket,
+.lc-file {
+  background: #fffefb;
+  padding: 17px 5%;
+  border-radius: 15px;
+  border: 1px solid #dfe6dc;
+  box-shadow: 0 4px 15px #28422d05;
+}
+.lc-title {
+  color: #076952;
+}
+.lc-title h2 {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: #14463b;
+}
+.lc-title span,
+.lc-file summary span {
+  margin-left: auto;
+  font-size: 13px;
+  color: #5c766d;
+}
+.lc-serial {
+  margin: 14px -5.6% 0;
+  padding: 14px 5.6%;
+  border-block: 1px dashed #c0cfc0;
+  background: #eff6ee;
+  justify-content: space-between;
+}
+.lc-serial strong {
+  display: block;
+  letter-spacing: 0.012em;
+  font:
+    700 clamp(17px, 5.4cqw, 24px)/1.35 Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.lc-serial small,
+.lc-trio > div {
+  color: #5a726b;
+  font-size: 12px;
+}
+.lc-ticket .btn {
+  flex: none;
+  font-size: 14px;
+  padding: 0 13px;
+  height: 41px;
+  gap: 5px;
+  border-radius: 10px;
+}
+.lc-form[hidden] {
+  display: none;
+}
+.lc-form {
+  margin: 14px 0 0;
+}
+.lc-form input {
+  margin: 0;
+  height: 42px;
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  font-size: 16px;
+  padding: 0 9px;
+}
+.lc-form output:not(:empty) {
+  display: block;
+  padding: 10px;
+  margin-top: 9px;
+  border-radius: 9px;
+  color: #9e391d;
+  background: #fff0e8;
+}
+.lc-form output[data-ok="true"] {
+  color: #09604f;
+  background: #ebf5ee;
+}
+.lc-trio {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 16px 0 0;
+}
+.lc-trio b {
+  display: block;
+  font-size: clamp(14px, 3.95cqw, 18px);
+  color: #163e36;
+  margin-top: 2px;
+}
+.lc-split {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 6px;
+  margin: 15px 0 9px;
+  height: 7px;
+}
+.lc-split i,
+.lc-items span:before {
+  background: #0a8369;
+}
+.lc-split i:nth-child(2),
+.lc-items > div:nth-child(2) span:before {
+  background: #e6ac45;
+}
+.lc-split i:nth-child(3),
+.lc-items > div:nth-child(3) span:before {
+  background: #84a9ba;
+}
+.lc-items > div {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr auto;
+  gap: 5px;
+  align-items: center;
+  line-height: 2.1;
+  font-size: 13px;
+}
+.lc-items span:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.lc-items small,
+.lc-file .kv span {
+  color: #577269;
+}
+.lc-note,
+.lc-end {
+  line-height: 1.65;
+  color: #597269;
+  font-size: 12px;
+  margin-top: 10px;
+}
+.lc-end {
+  margin: 0 3%;
+}
+.lc-file {
+  padding-bottom: 3px;
+}
+.lc-file .lc-title {
+  padding-bottom: 8px;
+}
+.lc-file .kv {
+  margin: 0;
+  padding: 5px 0;
+  gap: 12px;
+  font-size: 14px;
+  border: none;
+}
+.lc-file .kv b {
+  word-break: break-word;
+  text-align: right;
+}
+.lc-file .kv span {
+  flex: none;
+}
+.lc-file .kv .link {
+  font-size: 14px;
+  padding: 0;
+}
+.lc-file details {
+  border: 0;
+  border-top: 1px solid #dfe7dd;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+}
+.lc-file details:first-of-type {
+  margin-top: 10px;
+}
+.lc-file details[open] {
+  padding-bottom: 14px;
+}
+.lc-file summary {
+  list-style: none;
+  font-weight: 600;
+  padding: 13px 0;
+  margin: 0;
+}
+.lc-file summary::-webkit-details-marker {
+  display: none;
+}
+.lc-file summary svg:last-child {
+  margin-left: auto;
+}
+.lc-file summary span + svg {
+  margin-left: 0 !important;
+}
+.lc-file details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+#modal.phone .popHead h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+}
+#modal.phone .popHead .link {
+  font-size: 13px;
+  padding: 0;
+  gap: 3px;
+}
+@container (max-width:350px) {
+  .lc-title h2 {
+    font-size: 15px;
+  }
+  .lc-ticket .btn {
+    font-size: 13px;
+    padding: 0 9px;
+  }
+  .lc-ticket,
+  .lc-file {
+    padding-inline: 4%;
+  }
+  .lc-serial {
+    margin-inline: -4.35%;
+    padding-inline: 4.35%;
+  }
+  .lc-items small {
+    font-size: 11px;
+  }
+  .lc-trio b {
+    font-size: 13px;
+  }
+  .lc-brand {
+    letter-spacing: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lc-split {
+    animation: lc-grow 0.55s ease-out;
+    transform-origin: left;
+  }
+}
+@keyframes lc-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

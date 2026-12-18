@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f4ed">
+  <link rel="icon" href="data:,">
+  <title>从牧场到门店 · 鄂尔多斯草原溯源</title>
+  <link rel="stylesheet" href="freight.css">
+  <link rel="stylesheet" href="delivery.css">
+  <script src="data.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="flow.js" defer></script>
+  <script src="freight.js" defer></script>
+  <script src="delivery.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div id="brand"></div>
+      <label>回放批次<select id="batch" aria-label="回放批次"></select></label>
+    </header>
+    <section id="loading" role="status">正在读取批次记录…</section>
+    <section id="journey" hidden>
+      <div id="alert" role="alert" hidden></div>
+      <div class="scene">
+        <div class="vista">
+          <div id="backdrop" aria-hidden="true"></div>
+          <div class="overline">全程交接回放 <span id="index"></span></div>
+          <div class="title"><div id="where"></div><h1></h1><p id="caption"></p></div>
+        </div>
+        <article aria-live="polite" aria-atomic="true" id="slip"></article>
+      </div>
+      <div id="cold-route"></div>
+      <nav id="stages" aria-label="选择交接环节"></nav>
+      <div class="player">
+        <button id="play"></button>
+        <div id="meter" aria-hidden="true"><i></i></div>
+        <span id="time"></span>
+        <button id="prev" aria-label="上一步" title="上一步"></button>
+        <button id="next" aria-label="下一步" title="下一步"></button>
+      </div>
+    </section>
+    <footer>虚拟批次 · 只读回放<span>场景图为示意，播放不影响出库、签收或扫码次数。</span></footer>
+  </main>
+</body>
+</html>

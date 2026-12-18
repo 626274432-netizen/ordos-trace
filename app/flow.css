@@ -1,0 +1,833 @@
+html {
+  --green: #087960;
+  --ink: #103e35;
+  --border: #e1ebe4;
+  --muted: #627b73;
+  background: #f4f6f1;
+}
+#app header {
+  background: #fffef9;
+  border-bottom: 1px solid #dbdfd4;
+}
+#app header .brand {
+  letter-spacing: 0.045em;
+}
+#app .workspace.r1 {
+  padding-bottom: 0;
+}
+#app .workspace.r1 .sectionTitle {
+  margin-bottom: 0;
+}
+.workspace .sectionTitle .line {
+  flex-wrap: wrap;
+}
+.workspace .sectionTitle h2 {
+  letter-spacing: 0.03em;
+}
+#insights .needBoard {
+  margin: 0 0 var(--gap);
+  scroll-margin-top: 20px;
+}
+.tradeIntro,
+.tradeNote,
+.offerInfo,
+.needInfo {
+  padding: 15px 18px;
+  background: #eef7f2;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+.tradeIntro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.tradeIntro > svg {
+  flex-shrink: 0;
+}
+.tradeIntro b {
+  font-size: 16px;
+}
+.tradeIntro p,
+.offerInfo p,
+.tradeNote p,
+.needInfo {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-top: 4px;
+}
+.offerInfo,
+.tradeNote {
+  background: #fff6df;
+  color: #85501a;
+}
+.tradePair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.tradeForm select,
+.tradeForm input,
+.supplyDesk select {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  border: 1px solid #d6e2dd;
+  background: #fff;
+  font-size: 14px;
+  min-height: 43px;
+  padding: 10px;
+  border-radius: 10px;
+}
+.tradeForm label,
+.tradeForm {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tradeNote button,
+.tradeNote small {
+  display: flex;
+  margin-top: 9px;
+}
+.offerSum,
+.offerInfo {
+  font-weight: 600;
+}
+.offerSum {
+  color: var(--green);
+  background: #e9f6f0;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.needList {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+}
+.needTile {
+  position: relative;
+  padding: 18px;
+  background: linear-gradient(145deg, #eff6f1, #fbfaf0);
+  border: 1px solid #dee8de;
+  border-radius: 15px;
+  animation: tradeIn 0.45s both;
+}
+.needTile.closed {
+  opacity: 0.66;
+  background: #fafafa;
+}
+.needTile small {
+  color: #4c7168;
+}
+.needTile h3 {
+  font-size: 17px;
+  margin: 14px 0 4px;
+}
+.needTile strong {
+  display: inline;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+}
+.needTile p {
+  font-size: 13px;
+  color: #557369;
+  overflow-wrap: anywhere;
+  margin: 6px 0;
+}
+.needTile .between:last-child {
+  border-top: 1px dashed #bbd7c7;
+  padding-top: 12px;
+  margin-top: 12px;
+}
+.supplyDesk {
+  padding-top: 10px;
+}
+.supplyDesk select {
+  font-size: 14px;
+  background: #f2f8f2;
+  font-weight: 600;
+}
+.supplyTabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 12px 0 8px;
+}
+.supplyTabs button {
+  flex: 1;
+  white-space: nowrap;
+  background: #f1f5f2;
+  color: #496e61;
+  border-radius: 8px;
+  padding: 7px 4px;
+  font-size: 12px;
+}
+.supplyTabs button.focusTab {
+  background: var(--green);
+  color: white;
+}
+.supplyLot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 6px;
+  border-bottom: 1px solid var(--border);
+  animation: tradeIn 0.45s both;
+}
+.supplyLot > button:first-child {
+  display: grid;
+  justify-content: start;
+  gap: 6px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+}
+.supplyLot > button:first-child svg {
+  color: var(--green);
+}
+.supplyLot > button:first-child b {
+  font-size: 13px;
+  color: #80581d;
+}
+.supplyLot button:last-child {
+  padding: 9px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.supplyLot button:last-child svg {
+  display: none;
+}
+.mapTrade {
+  gap: 8px;
+  color: #136757;
+  background: #f4f9f5;
+  border: 1px solid #cee7da;
+  border-radius: 9px;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 12px;
+  margin: 10px 0 0;
+}
+.mapTrade:hover {
+  background: #087960;
+  color: white;
+}
+#atlas .rankList .mapTrade {
+  border: 0;
+  color: #955119;
+  background: #fff5df;
+  padding: 6px;
+}
+#atlas .rankList .mapTrade:hover {
+  background: #ffeac1;
+}
+#atlas .rankList .totalRow {
+  margin-top: 10px;
+}
+#atlas .eastHead {
+  margin-bottom: 4px;
+}
+#atlas .legendMap {
+  padding: 6px 11px;
+  gap: 7px;
+  background: #fffef5c4;
+  backdrop-filter: blur(7px);
+  border-radius: 9px;
+  bottom: 12px;
+  right: 16px;
+  font-size: 12px;
+  pointer-events: none;
+}
+#atlas .legendMap i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid white;
+}
+.legendMap .sellDot,
+#atlas .sitePin.available i {
+  background: #ff6843;
+  box-shadow:
+    0 0 0 4px #fa704947,
+    0 2px 5px #ab3e2225;
+  transform: rotate(45deg);
+  border-radius: 3px;
+}
+#atlas .sitePin.available i {
+  inset: 5px;
+}
+#atlas .sitePin.available i:after {
+  border: 1.3px solid #ff9a6f;
+  border-radius: 5px;
+  animation-duration: 1.7s;
+}
+.legendMap .chatDot,
+#atlas .sitePin.negotiating i {
+  background: #43caf5;
+  box-shadow:
+    0 0 0 4px #6de8fa5c,
+    0 2px 6px #006d85a6;
+  border-radius: 50%;
+}
+#atlas .sitePin.mutedPin:not(:hover, :focus-visible, .picked) i {
+  opacity: 0.48;
+  transform: scale(0.85);
+}
+#atlas .sitePin.mutedPin i:after {
+  animation: none;
+  opacity: 0;
+}
+#atlas .sitePin.available:is(:hover, .picked) i {
+  transform: rotate(45deg) scale(1.3);
+}
+#atlas .sitePin.available span {
+  color: #993819;
+}
+#atlas
+  .scene
+  .map-host
+  .city-label:is([role="button"], .district-title, .seat) {
+  color: white !important;
+  background: rgba(7, 59, 46, 0.33) !important;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 1px #fcffef52,
+    0 2px 7px #0d4b3733;
+  text-shadow:
+    0 1px 4px #094136,
+    0 1px 2px #064334;
+}
+#atlas .scene .map-host .city-label.seat {
+  color: #fff5cd !important;
+  background: #6541097a !important;
+  text-shadow: 0 1px 3px #3b2b15;
+  box-shadow: inset 0 0 0 1px #ffe6a5ab;
+}
+#atlas .scene .map-host .city-label[data-place]:is(.is-selected, .pickedCity) {
+  background: #0547379e !important;
+  color: #ffe8a4 !important;
+  text-shadow: 0 1px 3px #674417;
+  box-shadow: inset 0 0 0 1px #ffe59bba;
+  border-radius: 6px;
+}
+#atlas .scene .map-host .city-label.unserved:not(.seat) {
+  cursor: default;
+}
+#atlas .scene .map-host .city-label.unserved:not(.seat).is-selected {
+  background: transparent !important;
+  box-shadow: none;
+}
+#atlas .scene .mapFrame {
+  background: radial-gradient(
+    ellipse at 51% 54%,
+    #d1e9db 2%,
+    #ebf5ed 52%,
+    #f9fbf6 82%,
+    #fff 100%
+  );
+}
+#atlas .mapHeading h1 {
+  font-family: "Songti SC", SimSun, serif;
+  letter-spacing: 0.08em;
+  font-weight: 900;
+}
+#atlas .mapHeading p {
+  color: #447369;
+}
+#atlas .mapHeading h1:before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #bd8a3a;
+  box-shadow: inset 0 0 0 2px #fff;
+  background: #d6a145;
+  transform: rotate(45deg);
+  margin: 0 11px 4px 2px;
+}
+#atlas .farmInfo {
+  animation: tradeIn 0.38s both;
+}
+#atlas .farmSale {
+  margin-bottom: 8px;
+}
+#atlas .farmSale:empty {
+  display: none;
+}
+@keyframes tradeIn {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@media (min-width: 1021px) and (max-height: 830px) {
+  #atlas .rankList:not(.markets) .territory {
+    min-height: 64px;
+    padding: 4px 0;
+  }
+  #atlas .east.panel {
+    padding-block: 13px;
+  }
+  #atlas .rankList .mapTrade {
+    margin-top: 4px;
+  }
+  #atlas .rankList .totalRow {
+    margin-top: 6px;
+  }
+}
+@media (max-width: 1020px) {
+  #atlas .mapTrade {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 670px) {
+  #atlas .scene .legendMap {
+    left: 7px;
+    right: auto;
+    font-size: 11px;
+    bottom: 6px;
+    padding: 4px 8px;
+  }
+  #atlas .mapHeading h1:before {
+    display: none;
+  }
+  #atlas .scene:not(.wide) .legendMap {
+    display: flex;
+  }
+  #app .workspace .sectionTitle .line {
+    display: flex;
+    flex-flow: row wrap;
+  }
+  #app .workspace.r3 .sectionTitle .line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    width: 100%;
+    gap: 6px;
+  }
+  #app .workspace.r3 .sectionTitle .line select {
+    order: -1;
+    min-width: 0;
+    width: 100%;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #app .workspace.r3 .sectionTitle .line button {
+    height: 39px;
+    padding-inline: 8px;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  #app .workspace.r3 .sectionTitle .line svg {
+    width: 14px;
+  }
+  .needTile {
+    padding: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+.supplyBrief {
+  background: linear-gradient(110deg, #fff7e6, #fbf6eb);
+  border-radius: 12px;
+  color: #875321;
+  margin-top: 17px;
+  padding: 16px;
+}
+.supplyBrief p {
+  line-height: 2;
+  margin: 5px 0;
+  font-size: 13px;
+}
+.supplyBrief button {
+  font-size: 13px;
+}
+#atlas .eastHead .newTrade {
+  margin-left: auto;
+  background: #fff3da;
+  font-weight: 600;
+  color: #a35e20;
+  padding: 0 10px;
+  border-radius: 9px;
+}
+#atlas .eastHead .newTrade:hover {
+  background: #ffe2ad;
+}
+#app .cityStamp {
+  writing-mode: vertical-rl;
+  font:
+    600 0.33em/1.28 "Songti SC",
+    SimSun,
+    serif;
+  letter-spacing: 0.04em;
+  padding: 3px 1px 2px;
+  background: #b54e2c;
+  color: #fff3d4;
+  border: 1px solid #f9e2ba;
+  outline: 1px solid #aa4723;
+  border-radius: 0.25em;
+  transform: rotate(5deg);
+  margin: 0 0 0.16em 0.7em;
+  vertical-align: middle;
+}
+#app .hero .region {
+  font-size: 14px;
+}
+#app .hero p {
+  font-weight: 500;
+  letter-spacing: 0.15em;
+}
+#app .heroText {
+  animation: tradeIn 0.65s both;
+}
+.scape .flock {
+  animation: crossSky 19s ease-in-out infinite alternate;
+}
+.scape .tailWave {
+  transform-origin: 201px 43px;
+  animation: tailWave 4.5s ease-in-out infinite;
+}
+@keyframes crossSky {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(66px, -8px);
+  }
+  100% {
+    transform: translate(129px, 3px);
+  }
+}
+@keyframes tailWave {
+  0%,
+  75%,
+  100% {
+    transform: rotate(0deg);
+  }
+  84% {
+    transform: rotate(-18deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+#app .sectionTitle {
+  isolation: isolate;
+  position: relative;
+}
+#app .sectionTitle:before {
+  content: "";
+  position: absolute;
+  inset: 4px 25% 0 27%;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      #bc8b4e 0 1px,
+      transparent 1px 5px,
+      #bc8b4e 5px 6px,
+      transparent 6px 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      #bc8b4e 0 1px,
+      transparent 1px 5px,
+      #bc8b4e 5px 6px,
+      transparent 6px 14px
+    );
+  opacity: 0.3;
+  mask-image: radial-gradient(
+    ellipse closest-side at center,
+    #000 3%,
+    transparent 93%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+#app .home .metric:hover .icon {
+  transform: translateY(-2px) rotate(-6deg);
+}
+#app .home .icon {
+  transition: transform 0.2s;
+}
+#app .home .metric:hover .spark path:last-child {
+  stroke-dasharray: 250;
+  animation: revealTrace 1.5s both;
+}
+@keyframes revealTrace {
+  from {
+    stroke-dashoffset: 250;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+#app .workspace .pl-foot .line {
+  flex-wrap: wrap;
+}
+@media (min-width: 1021px) {
+  #app .home .metric {
+    padding-block: clamp(10px, 1.3vh, 16px);
+  }
+  #app .home .big {
+    margin-block: 4px 2px;
+  }
+  #app .home .metric .icon {
+    height: 29px;
+    width: 29px;
+    border-radius: 9px;
+  }
+  #app .hero {
+    height: clamp(155px, min(16vw, 22.8vh), 300px);
+  }
+  #atlas .scene:not(.retail, .wide, .compact) {
+    --map-height: clamp(457px, 57.6vh, 835px);
+  }
+  #atlas .scene .eastHead {
+    padding-bottom: 2px;
+  }
+}
+@media (min-width: 1021px) and (max-height: 820px) {
+  #app .hero {
+    height: clamp(150px, 21vh, 172px);
+  }
+  #app .hero .wrap {
+    padding-bottom: 29px;
+  }
+  #app .home {
+    margin-top: -30px;
+  }
+  #app .hero h1 {
+    font-size: 37px;
+  }
+  #app .hero p,
+  #app .hero .region {
+    font-size: 13px;
+  }
+  #app .home .metric {
+    padding-block: 7px;
+  }
+  #atlas .scene:not(.retail, .wide, .compact) {
+    --map-height: clamp(430px, 55.8vh, 465px);
+  }
+}
+@media (max-width: 780px) {
+  #app .sectionTitle:before {
+    display: none;
+  }
+  #app .hero .skyline {
+    opacity: 0.48;
+  }
+  #app .cityStamp {
+    margin-left: 0.4em;
+    font-size: 0.4em;
+  }
+}
+
+#modal .lotCode {
+  color: #2a5f4b;
+  background: #edf5ec;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 7px;
+}
+@media (max-width: 780px) {
+  #atlas
+    .scene
+    .map-host[data-map-code="150000"]
+    .city-label:not(.marketLabel) {
+    color: #fff !important;
+    text-shadow:
+      0 1px 2px #034f45,
+      0 0 3px #084b3c;
+    font-size: 9px !important;
+  }
+  #atlas .scene .map-host .marketLabel:before {
+    display: inline-block !important;
+    width: 5px;
+    height: 5px;
+    border: 0;
+    margin-right: 4px;
+    box-shadow: 0 0 0 1px #ffecbd70;
+  }
+  #atlas .sitePin.available i {
+    inset: 4px;
+  }
+  #app .hd .hd-land .skyline {
+    opacity: 0.25;
+  }
+}
+
+/* A shortcut keeps receipt and labelling within reach above the retail map. */
+@media (max-width: 960px) {
+  #app .workspace.r3 .sectionTitle .jumpStore {
+    display: inline-flex;
+  }
+}
+@media (max-width: 398px) {
+  #app .workspace.r3 .sectionTitle .line {
+    grid-template-columns: 1fr 1fr;
+  }
+  #app .workspace.r3 .sectionTitle .line select {
+    grid-column: 1 / -1;
+  }
+  .salesGrid .station .cold .actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+  .salesGrid .station .cold .actions button {
+    padding: 10px 2px;
+    white-space: nowrap;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .salesGrid .station .cold .actions button:only-child {
+    grid-column: 1/-1;
+  }
+  .salesGrid .station .cold .actions svg {
+    width: 14px;
+  }
+}
+.needTile p:empty {
+  display: none;
+}
+.needTile .tag {
+  white-space: normal;
+  text-align: end;
+}
+@media (min-width: 760px) {
+  .needTile:only-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px 24px;
+  }
+  .needTile:only-child > div:first-child {
+    grid-column: 1 / -1;
+  }
+  .needTile:only-child h3 {
+    margin: 0;
+  }
+  .needTile:only-child p,
+  .needTile:only-child > div:last-child {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
+.recordMore {
+  display: none;
+}
+.batchRecords {
+  container-type: inline-size;
+}
+@container (max-width:1080px) {
+  .batchRecords table,
+  .batchRecords tbody {
+    display: block;
+    white-space: normal;
+  }
+  .batchRecords thead {
+    display: none;
+  }
+  .batchRecords tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 13px 0 6px;
+    gap: 3px 8px;
+    border-top: 1px solid #dee9e3;
+  }
+  .batchRecords td {
+    grid-column: 1/-1;
+    padding: 0;
+    border: 0;
+    color: #496c61;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .batchRecords tr:hover td {
+    background: none;
+  }
+  .batchRecords td:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    color: #163f33;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .batchRecords td:nth-last-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+  }
+  .r1 .batchRecords td:nth-last-child(2) {
+    grid-column: 1/-1;
+    grid-row: auto;
+    text-align: start;
+  }
+  .r1 .batchRecords td:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+  }
+  .workspace:not(.r1)
+    .batchRecords
+    tr:not(.expanded)
+    td:nth-child(n + 3):nth-last-child(n + 3),
+  .r1
+    .batchRecords
+    tr:not(.expanded)
+    td:nth-child(n + 6):nth-last-child(n + 2) {
+    display: none;
+  }
+  .r1 .batchRecords tr:not(.expanded) td:nth-child(4) {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .r1 .batchRecords tr:not(.expanded) td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 3;
+    text-align: end;
+    color: #916321;
+    font-weight: 600;
+  }
+  .r1 .batchRecords tr:not(.expanded) td:nth-child(-n + 5)::before {
+    display: none;
+  }
+
+  .batchRecords td:nth-child(n + 3):nth-last-child(n + 3)::before,
+  .r1 .batchRecords td:nth-last-child(2)::before {
+    content: attr(data-field);
+    display: inline-block;
+    color: #6a8178;
+    width: 108px;
+  }
+  .batchRecords td:last-child {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .batchRecords td button {
+    min-height: 36px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .batchRecords .recordMore {
+    display: inline-flex;
+    color: #416b60;
+    margin-right: auto;
+  }
+  .batchRecords .expanded .recordMore svg {
+    transform: rotate(180deg);
+  }
+}

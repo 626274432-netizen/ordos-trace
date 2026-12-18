@@ -1,0 +1,78 @@
+.pl-foot .pl-assay-link {
+  display: flex;
+  gap: 3px;
+  color: #05654f;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pl-foot .pl-assay-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.pl-foot .pl-assay-link svg { color: inherit; }
+.pl-assay-modal form { gap: 13px; font-variant-numeric: tabular-nums; }
+.pl-assay-id {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #e6f4e9, #fff6dd);
+  overflow-wrap: anywhere;
+}
+.pl-assay-id img { width: 76px; height: 76px; object-fit: cover; object-position: 72%; border-radius: 9px; }
+.pl-assay-id b { font-size: 16px; }
+.pl-assay-id p { margin-top: 3px; font-size: 13px; color: #426456; }
+.pl-assay .pl-fill-assay { min-height: 34px; }
+.pl-assay-fields {
+  display: grid;
+  grid-template-columns: 0.8fr 1.1fr 1.1fr;
+  gap: 10px;
+  align-items: center;
+  margin-top: -11px;
+}
+.pl-assay-fields strong {
+  display: grid;
+  align-content: center;
+  height: 100%;
+  border-bottom: 1px solid #e4e6d9;
+  padding: 6px 0;
+  color: #47635b;
+  font-size: 13px;
+}
+.pl-assay-fields strong + strong,
+.pl-assay-fields input { text-align: center; }
+.pl-assay-fields strong:nth-child(2) { color: #05735d; border-color: #309c7f; }
+.pl-assay-fields strong:nth-child(3) { color: #825318; border-color: #d7a75b; }
+.pl-assay-fields small { display: block; color: #557365; font-size: 12px; }
+.pl-assay-fields input { appearance: textfield; font-size: 16px; }
+.pl-assay-fields input::-webkit-inner-spin-button { appearance: none; }
+.pl-assay-fields input:nth-child(3n+2) { background: #f6fbf7; }
+.pl-assay-fields input:invalid:not(:placeholder-shown) { border-color: #be5932; }
+.pl-assay-accept {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f4f6ef;
+}
+.pl-assay-accept input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  flex: 0 0 auto;
+  margin: 1px 0 0;
+  accent-color: #08755d;
+}
+.pl-assay-status { color: #9b3e1b; font-size: 13px; }
+.pl-assay-status:empty { display: none; }
+@media (max-width: 500px) {
+  .pl-assay-modal .popBody { padding: 14px; }
+  .pl-assay-modal form { gap: 10px; }
+  .pl-assay-id { padding: 9px; gap: 9px; }
+  .pl-assay-id img { width: 60px; height: 64px; }
+  .pl-assay-id b { font-size: 14px; }
+  .pl-assay-id p { font-size: 12px; }
+  .pl-assay-fields { gap: 7px; font-size: 13px; }
+  .pl-assay-fields strong { font-size: 12px; }
+}

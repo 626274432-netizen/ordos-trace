@@ -1,0 +1,136 @@
+/* Keep acquisition and store controls in the existing photographic banner. */
+#app .workspace:is(.r1,.r3) .sectionTitle .line .ta-cta {
+  background:linear-gradient(115deg,#fff8e4,#f2ce87);
+  border-color:#f8dfad;
+  box-shadow:0 4px 12px #05251723;
+  white-space:nowrap
+}
+.ta-link {
+  color:#fffbea;
+  background:#096953;
+  border-radius:9px;
+  width:100%;
+  padding:10px 14px;
+  font-weight:600;
+  font-size:14px;
+  gap:8px
+}
+.ta-link svg:first-child {color:#f7d389}
+.ta-link svg:last-child {margin-left:auto}
+.ta-link:hover {background:#065744;color:white}
+.ta-quote,.ta-hint,.ta-history,.ta-explain,.ta-note,.ta-trial,.ta-busy {
+  font-size:13px;line-height:1.55;overflow-wrap:anywhere
+}
+.ta-quote {
+  color:#184c3f;background:linear-gradient(125deg,#e8f6eb,#fff7e4);
+  padding:14px 16px;border-radius:14px
+}
+.ta-quote p {margin-top:6px;font-size:14px}
+.ta-quote strong {display:flex;align-items:center;gap:6px;font-family:inherit;letter-spacing:0;color:inherit;margin:0;font-size:15px}
+.ta-edit {flex:none}
+.ta-hint {padding:10px 13px;border-radius:10px;color:#865224;background:#fff5df}
+.popBody>.ta-quote+.ta-hint,.ta-shops {margin-top:14px}
+.ta-shops {display:grid;gap:8px}
+.ta-dates {display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:-8px}
+.ta-dates button {
+  display:grid;gap:2px;color:#1d5746;background:#edf7f0;padding:7px 0;
+  border-radius:8px;font-size:13px
+}
+.ta-dates button:is(:hover,[aria-pressed=true]) {color:white;background:#00755d}
+.tradeForm .ta-check {display:flex;align-items:center}
+.tradeForm .ta-check input {width:17px;min-height:17px;accent-color:var(--green)}
+.ta-dialog {width:620px}
+.ta-dialog .popBody {background:#f6f8f3;padding:18px}
+.ta-plan,.ta-matches {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ta-context,.ta-match,.ta-farm,.ta-history > div,.ta-actions {display:flex;align-items:center;gap:10px}
+.ta-plan select {
+  min-width:0;min-height:38px;cursor:pointer;border:1px solid #cdded3;
+  border-radius:9px;background:white;color:#164539;padding:6px 8px;font-size:14px
+}
+.ta-need {flex:1}
+.ta-context button {background:#dceee4;padding-inline:14px}
+.ta-summary {
+  color:#fffbed;padding:18px 22px;border-radius:15px;line-height:1.45;
+  background:linear-gradient(95deg,#073f34 25%,#103d33db 42%,#0d2d2108 73%),
+    var(--animal) right 26%/73% auto no-repeat,#073f34
+}
+.ta-summary small {color:#fff3cc;font-size:13px}
+.ta-summary h3 {font:700 21px/1.32 "Songti SC",serif;margin:6px 0}
+.ta-summary strong {font:600 30px/1.15 Arial,sans-serif;letter-spacing:.01em;display:inline;color:#ffe2a2;margin:0}
+.ta-summary p {font-size:13px;margin-bottom:4px}
+.ta-match {justify-content:space-between}
+.ta-match b {font-size:16px}
+.ta-match .ta-sort {font-size:13px;min-height:33px}
+.ta-explain,.ta-note,.ta-history p,.ta-farm small,.ta-stats small {color:#526960}
+.ta-explain {margin-top:-6px}
+.ta-lot {
+  border:1px solid #dfe8dd;border-radius:15px;padding:16px 18px;
+  background:#fff;font-size:13px;line-height:1.55;
+  box-shadow:0 4px 12px #11462d04
+}
+.ta-farm img {object-fit:cover;object-position:65% 47%;border-radius:10px}
+.ta-farm .link {margin-left:auto;flex:none}
+.ta-farm h3 {font-size:17px;display:flex;align-items:center;gap:8px}
+.ta-farm small,.ta-stats small {font-size:12px}
+.ta-stats {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+  background:#eff7f1;border-radius:10px;margin:13px 0 10px;padding:10px 14px
+}
+.ta-stats b {display:block;overflow-wrap:anywhere;font-size:16px;line-height:1.35;color:#075442}
+.ta-lot > p span {margin-left:14px;display:inline-block}
+.ta-lot > p {overflow-wrap:anywhere}
+.ta-actions {margin-top:12px}
+.ta-actions button {flex:1;padding-inline:8px}
+.ta-trial {margin-top:14px;border-top:1px solid #d6e2d8;padding-top:10px;gap:10px}
+.ta-trial[hidden] {display:none}
+.ta-trial output {background:#edf6ef;border-radius:8px;padding:10px 12px}
+.ta-history {background:#edf1ea;padding:13px 16px;border-radius:13px}
+.ta-history > div {gap:6px;flex-wrap:wrap}
+.ta-history > div+div,.ta-history p,.ta-history strong {margin-top:6px}
+.ta-history b {margin-left:auto}
+.ta-history strong {display:block;color:#9f5420;font-size:13px;letter-spacing:0}
+.ta-history p {font-size:12px}
+@media (max-width:700px) {
+  #app .workspace.r3 .sectionTitle .line:has(.ta-cta) {
+    display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:7px
+  }
+  #app .workspace.r3 .sectionTitle .line:has(.ta-cta) select {order:-1;grid-column:1;min-width:0}
+  #app .workspace.r3 .sectionTitle .line:has(.ta-cta) button svg {display:inline-block}
+  #app .workspace.r1 .sectionTitle .line:has(.ta-cta) select {min-width:0;flex:1;font-size:13px}
+  #app .workspace.r1 .sectionTitle .line .ta-cta {padding-inline:10px}
+}
+@media (max-width:510px) {
+  .popBody:has(>[data-need-draft]) {padding:14px}
+  [data-need-draft] {gap:11px}
+  [data-need-draft] label {gap:5px}
+  .ta-quote {padding:12px}
+  .ta-hint {padding:9px 10px}
+  .ta-dialog .popBody {padding:12px}
+  .ta-plan {gap:10px}
+  .ta-summary {padding:12px 14px;background-position:center,right -22px top 18%;background-size:cover,76% auto;text-shadow:0 1px 5px #06392e}
+  .ta-summary h3 {font-size:18px}
+  .ta-lot,.ta-history {padding:12px}
+  .ta-stats {padding:10px 7px;gap:5px}
+  .ta-stats small {font-size:11px}
+  .ta-stats b {font-size:14px}
+  .ta-farm img {height:44px;width:44px}
+  .ta-farm h3 {font-size:15px}
+  .ta-farm .link {gap:4px}
+  .ta-lot > p span {margin-left:6px}
+  .ta-context button {font-size:13px;padding:10px;gap:5px}
+  .ta-plan select {font-size:13px;padding-inline:6px}
+  .ta-match b {font-size:14px}
+  .ta-dialog .ta-history > div {row-gap:0}
+  .ta-history b {width:100%;padding-left:23px}
+}
+@media (max-width:386px) {
+  .ta-lot > p span {display:block;margin-left:0}
+  .ta-stats {grid-template-columns:1fr 1fr;padding:9px 16px}
+  .ta-farm img {display:none}
+  .ta-match {flex-wrap:wrap;gap:6px}
+  #app .workspace.r3 .sectionTitle .line:has(.ta-cta) button svg {display:none}
+}
+@media (max-width:370px) {
+  #app .workspace.r1 .sectionTitle .line:has(.ta-cta) select {flex:auto}
+  #app .workspace.r1 .sectionTitle .line .ta-cta {width:100%}
+}
