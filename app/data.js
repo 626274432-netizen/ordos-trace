@@ -10,7 +10,7 @@ const $ = (s) => document.querySelector(s),
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#39;")
-const title = "农牧品溯源品牌平台",
+const title = "原源缘农牧品溯源平台",
   company = "鄂尔多斯市某屠宰企业",
   areas = ["鄂托克旗", "杭锦旗", "乌审旗", "鄂托克前旗"],
   breeds = ["阿尔巴斯白绒山羊", "鄂尔多斯细毛羊", "乌审黑牛", "西门塔尔牛"],

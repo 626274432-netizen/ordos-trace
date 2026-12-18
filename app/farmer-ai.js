@@ -12,21 +12,21 @@ window.farmerAI = (() => {
   }
   const sources = ["自繁自育", "外购入场", "转场调入"]
   const today = () => now().slice(0, 10)
-  const mic = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="8" y="2" width="8" height="14" rx="4"/><path d="M4.5 10v2a7.5 7.5 0 0 0 15 0v-2M12 20v2"/></svg>`
+  const mic = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4v16h16v-7M15 5l4 4M8 12l10-10 4 4-10 10-5 1z"/></svg>`
   const banner = () => `<button class="fa-entry" onclick="farmerAI.open()">
     <span class="fa-mic">${mic}</span>
-    <span><strong>AI 语音登记</strong><small>说一说今天的牧场情况，核对后记账</small></span>
-    <span class="fa-wave" aria-hidden="true">${[6, 12, 21, 14, 10, 22, 32, 16, 9, 20, 15, 8, 4].map((h, i) => `<i style="height:${h}px;animation-delay:-${i * 0.17}s"></i>`).join("")}</span>
+    <span><strong>AI 文字登记</strong><small>写下今天的牧场情况，核对后记账</small></span>
+    <span></span>
     <b>开始登记 ${ic("right", 18)}</b>
     </button>`
   function open(initialText = "") {
-    if (!window.GrassAI) return toast("语音登记暂不可用，仍可手动登记")
+    if (!window.GrassAI) return toast("文字登记暂不可用，仍可手动登记")
     const who = owner
     window.GrassAI.open({
       kind: "farm",
-      title: "牧民语音登记",
+      title: "牧民文字登记",
       initialText,
-      placeholder: "可以说品种、数量、日期、来源、均重或批次号…",
+      placeholder: "填写品种、数量、日期、来源、均重或批次号…",
       buttonText: "识别并核对",
       examples: [
         "今天新买了八十只阿尔巴斯小山羊，平均体重二十二公斤，从隔壁嘎查买的，打算明年五月份出售。",
@@ -103,7 +103,7 @@ window.farmerAI = (() => {
       "核对登记草稿",
       `<form class="hd-form fa-review">
       <div class="fa-source"><div>${mic}<b>${esc(farm.farm)} · ${esc(owners[owner])}</b>
-      <button class="link" type="button" data-resay>重新说</button></div><p>“${esc(text)}”</p></div>
+      <button class="link" type="button" data-resay>重新填写</button></div><p>“${esc(text)}”</p></div>
       ${warnings.length ? `<div class="fa-caution">${warnings.map(esc).join("<br>")}</div>` : ""}
       ${select("intent", "登记事项", Object.entries(names), r.intent, "请选择登记事项")}
       <div class="fa-batch"></div>
@@ -349,7 +349,7 @@ window.farmerAI = (() => {
         else if (exit && r.price != null && +r.price !== deal.price)
           message = "口述价格与收购约定不符，请核单后重新输入。"
         else if (isEntry && r.species && kind({ k: +fields.k.value }) !== r.species)
-          message = "品种与口述的牛羊种类不一致，请核对或重新说。"
+          message = "品种与口述的牛羊种类不一致，请核对或重新填写。"
         else if (isEntry && fields.plan.value && fields.plan.value < fields.plan.min)
           message = "计划出栏时间不能早于入场时间。"
         submit.disabled = !!message
@@ -372,7 +372,7 @@ window.farmerAI = (() => {
         if (stamp !== fingerprint()) {
           submit.disabled = true
           validation.classList.remove("is-valid")
-          validation.textContent = "牧场记录已更新，请点「重新说」重新核对原话。"
+          validation.textContent = "牧场记录已更新，请点「重新填写」重新核对原话。"
           return
         }
         if (

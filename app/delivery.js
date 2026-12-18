@@ -1,5 +1,4 @@
-// Standalone, read-only roadshow player. Only query the public record for a
-// specific retail label. No operator state, simulated scans or order writes.
+// Static roadshow playback. Read this browser’s test data without writing or recording scans.
 ;(() => {
   const examples = [
     ["TZ2601", "MD02", "阿尔巴斯山羊肉", "goat"],
@@ -8,7 +7,7 @@
     ["TZ2604", "MD02", "西门塔尔牛肉", "simmental"],
   ]
   const seconds = 4
-  let steps = [], index = 0, elapsed = 0, playing = false, frame, lastTime, request
+  let steps = [], index = 0, elapsed = 0, playing = false, frame, lastTime
   const pick = $("#batch"), play = $("#play"), prev = $("#prev"), next = $("#next")
   const lane = $("#cold-route"), reduced = matchMedia("(prefers-reduced-motion: reduce)")
   lane.innerHTML = freightLane("replay")
@@ -71,7 +70,7 @@
       $(".title").animate([{opacity:.7,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:350,easing:"ease-out"})
     $("#caption").textContent = step.text
     const [code, store] = examples[pick.selectedIndex]
-    const path = "/ordos-trace/?code=" + code + (step.retail ? "&store="+store+"&use=retail" : "&use=lot") + "&preview=1"
+    const path = "../?code=" + code + (step.retail ? "&store="+store+"&use=retail" : "&use=lot") + "&preview=1"
     $("#slip").innerHTML =
       `<h2>${ic(step.icon,23)}${esc(step.titleRight)}</h2>
         <small>${esc(step.code)}　/　${esc(step.date)}</small>
@@ -142,25 +141,18 @@
     }
   })
 
-  async function loadBatch() {
+  function loadBatch() {
     pause()
     scene.hidden = true
     spinner.hidden = false
     spinner.textContent = "正在读取批次记录…"
-    request?.abort()
-    const controller = request = new AbortController()
     const [id, shopId, name, picture] = examples[pick.selectedIndex]
-    const query = new URLSearchParams({code:id, store:shopId, use:"retail", preview:"1"})
     try {
-      const r = await fetch("/state?" + query, {cache:"no-store", signal:controller.signal})
-      if (!r.ok) throw Error()
-      const {state} = await r.json()
-      if (request !== controller) return
-      if (!state?.scanValid) {
-        spinner.textContent = "该门店尚无有效签收记录，请选择其他批次。"
-        return
+      try {
+        st = JSON.parse(localStorage.getItem(localKey) || "null") || fresh()
+      } catch {
+        st = fresh()
       }
-      st = state
       derive()
       const t = routes.find(t => t.b.code === id && sid(t.j) === shopId && t.received)
       if (!t || t.b.lot?.code !== id || t.legs.length !== 2) throw Error()
@@ -178,7 +170,6 @@
       history.replaceState(null,"","?code="+id)
       for (const file of new Set(steps.map(s=>s.picture))) new Image().src = "meadow/" + file + ".jpg"
     } catch {
-      if (request !== controller) return
       spinner.innerHTML = '暂时无法读取批次记录。<button>重新加载</button>'
       spinner.querySelector("button").onclick = loadBatch
     }

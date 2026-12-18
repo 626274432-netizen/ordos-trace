@@ -1062,7 +1062,7 @@ input:focus-visible {
     width: 92%;
   }
   .mast .brand {
-    font-size: clamp(14px, 4.6vw, 19px);
+    font-size: clamp(14px, 8vw - 14px, 19px);
     gap: 6px;
   }
   .mast .brand svg {

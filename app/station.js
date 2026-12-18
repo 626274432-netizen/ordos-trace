@@ -1,4 +1,4 @@
-// Shared weighing station. All writes, de-duplication and ownership checks run on the local service.
+// Static roadshow edition. Receipts stay in this browser’s independent ledger.
 const stationUI = (() => {
   const points = { coop: "合作社共享站", buyer: "收购点地磅", own: "自家通道" }
   const sources = { demo: "模拟过磅", csv: "磅单导入", device: "设备回传" }
@@ -159,12 +159,12 @@ const stationUI = (() => {
        <input type="file" aria-label="选择磅单" name="file" accept=".csv,text/csv" required></div>
      </div>
      <div data-mode="device"><div class="gs-connect">
-       <b>等待匹配的磅单</b><p>选择上方条件后，有匹配的磅单会自动显示。正常读数直接入档，关掉页面也能接收。</p>
+       <b>设备接入说明</b><p>网页体验支持模拟过栏和 CSV 导入。连接真实设备需使用服务器版。</p>
        <p class="gs-source-help" hidden>新批次的入场日期、来源及品牌由采集点随单提交。</p>
        <p class="gs-no-hardware">当前未接入实体设备</p>
        <details><summary>查看设备对接信息</summary>
          <div class="gs-packet"></div>
-         <p>仅同机适配器可向 /station 提交整批磅单。</p>
+         <p>服务器版由同机适配器提交整批磅单。</p>
        </details>
      </div></div>
      <p class="gs-impact"></p>${err()}
@@ -238,7 +238,7 @@ const stationUI = (() => {
         ? ""
         : protectedLot
           ? "该批次已有设备或导入记录，请选择其他批次模拟过栏。"
-          : (isDemo ? "虚拟数据写入演示台账。" : "") +
+          : (isDemo ? "模拟数据仅保存在此浏览器。" : "") +
             (arriving ? "按唯一耳标数增加存栏。" : "只更新均重，存栏不变。")
       const submit = f.querySelector(".gs-run")
       submit.type = "submit"
@@ -411,6 +411,119 @@ const stationUI = (() => {
       f.hidden = false
     }
   }
+  function localStation(req) {
+    const check = (ok, message) => { if (!ok) throw Error(message) }
+    const state = JSON.parse(JSON.stringify(st))
+    const flow = state.flow
+    const ledger = (flow.station ||= [])
+    const cancelled = (flow.stationCancelled ||= [])
+    const label = (r) => points[r.point] + " · " + sources[r.source]
+    const result = {state, lan, rev:rev+1, receiptId:req.id}
+    const persist = () => {
+      localStorage.setItem(localKey, JSON.stringify(state))
+      return result
+    }
+    const normalize = (item) => {
+      const tag = String(item.tag ?? "").trim()
+      const v = String(item.kg ?? "").trim()
+      return {
+        tag: /^[A-Za-z0-9_\u4e00-\u9fff-]{1,32}$/.test(tag) ? tag.toUpperCase() : "",
+        kg: /^[+-]?\d{1,8}(?:\.\d{1,5})?$/.test(v) ? +v : null,
+        issue: "",
+      }
+    }
+    const stock = (r) => {
+      const b = owned().find(x => x.i === r.i)
+      check(b && b.p === r.p && b.k === r.k && usable(b), "该批次已更新，请重新选择。")
+      return b.stock
+    }
+    let r = ledger.find(x => x.id === req.id)
+    check(!cancelled.includes(req.id), "该单已撤销，请重新采集。")
+    const review = req.action === "resolve"
+    if (req.action === "receive") {
+      if (r) return result
+      check(owned().some(x=>x.p===req.p) && breeds[req.k], "请核对牧场和品种。")
+      check(req.rows?.length, "未读取到有效磅单。")
+      const rows = [], byTag = new Map()
+      for (const item of req.rows) {
+        const row = normalize(item)
+        const first = byTag.get(row.tag)
+        if (first) {
+          if (first.kg !== row.kg) first.issue = "同一耳标重量不一致，请复秤"
+          continue
+        }
+        if (row.tag) byTag.set(row.tag,row)
+        rows.push(row)
+        check(rows.length <= 2000, "每单最多 2,000 个体。")
+      }
+      r = {...req, rows, time:now(), expected:rows.length, done:false, avg:null, repeats:req.rows.length-rows.length}
+      delete r.rev
+      delete r.action
+      if (r.type === "stock") {
+        check(!pending(r.i), "本批次已有待复核磅单，请先处理。")
+        const n = stock(r)
+        check(n === rows.length, "存栏 "+n+unit(r)+"，去重后 "+rows.length+unit(r)+"，请核对后整批重传。")
+      } else {
+        check(r.type === "arrival" && r.i === null, "请核对入场类型。")
+        check(/^\d{4}-\d{2}-\d{2}$/.test(r.start) && r.start <= chainToday(), "请核对入场日期。")
+      }
+      ledger.unshift(r)
+    } else {
+      check(r && !r.done && receipts().some(x=>x.id===r.id), "找不到待复核磅单。")
+      if (req.action === "cancel") {
+        ledger.splice(ledger.indexOf(r),1)
+        cancelled.push(r.id)
+        return persist()
+      }
+      check(review, "未知采集操作。")
+      if (r.type === "stock") check(stock(r) === r.expected, "存栏已改变，请撤销后重新盘点。")
+      const invalid = new Set(r.rows.map((x,i)=>x.issue ? i : -1).filter(i=>i>=0))
+      for (const fix of req.fixes) {
+        check(invalid.delete(fix.index),"复核行号不正确。")
+        r.rows[fix.index] = {...normalize(fix), fixed:true}
+      }
+      check(!invalid.size,"请复核全部异常。")
+    }
+    const prior = r.i == null ? null : latest(r.i)
+    const history = new Map((prior?.rows || []).map(row=>[row.tag,row.kg]))
+    const occupied = new Set(), reserved = new Map(), tags = new Set()
+    for (const other of ledger) {
+      if (other.done && other.i === r.i) continue
+      for (const {tag} of other.rows) {
+        if (other.done) occupied.add(tag)
+        else reserved.set(tag,other.id)
+      }
+    }
+    const [lo,hi] = r.k < 2 ? [0.5,200] : [5,2000]
+    r.rows.forEach((row,i)=>{
+      const {tag,kg} = row, issues = row.issue ? [row.issue] : []
+      if (!tag) issues.push("耳标缺失或格式不符")
+      else if (tags.has(tag)) issues.push("耳标重复")
+      else if (occupied.has(tag) || (!history.has(tag) && reserved.has(tag) && reserved.get(tag)!==r.id))
+        issues.push("耳标已在其他批次或采集单中使用")
+      else if (history.size && !history.has(tag)) issues.push("与本批次已登记的耳标不符")
+      tags.add(tag)
+      if (kg == null || kg < lo || kg > hi) issues.push("活重应为 "+lo+" 至 "+hi+" kg")
+      else if (Math.round(kg*100)/100 !== kg) issues.push("体重最多保留两位小数")
+      else if (!review && history.has(tag) && Math.abs(kg-history.get(tag)) > history.get(tag)*0.35+1e-8)
+        issues.push("较上次 "+history.get(tag)+" kg 变动超过 35%，请复秤")
+      row.issue = issues.join("，")
+      if (review) check(!row.issue, "第 "+(i+1)+" 行"+row.issue)
+    })
+    if (problems(r)) return persist()
+    r.done = true
+    r.avg = Math.round(r.rows.reduce((s,row)=>s+Math.round(row.kg*100),0)/r.expected)/100
+    const count = r.expected, stationId = r.id
+    if (r.type === "arrival") {
+      r.i = batches.length
+      flow.herds[r.i] = {p:r.p,k:r.k,start:r.start,source:r.origin,entry:count,live:r.avg,
+        plan:"",brand:r.brand,counted:count,proof:label(r)+" · 耳标去重入场"}
+      flow.logs.unshift({i:r.i,type:"入场",date:r.start,count,stationId,text:label(r)+" · "+r.origin})
+    }
+    flow.logs.unshift({i:r.i,type:"称重",date:r.time.slice(0,10),count,stationId,live:r.avg,source:r.source,
+      text:label(r)+" · 平均活重 "+r.avg+" kg"})
+    return persist()
+  }
   async function receive(req, form) {
     if (writing) return
     writing = true
@@ -421,34 +534,16 @@ const stationUI = (() => {
     const popup = modal.querySelector(".popBody")
     let error
     try {
-      const [response] = await Promise.all([
-        fetch("/station", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(req),
-          signal: AbortSignal.timeout(20000),
-        }),
-        new Promise((r) => setTimeout(r, hold)),
-      ])
-      const result = await response
-        .json()
-        .catch(() => ({ error: "服务尚未就绪，请稍后重试。" }))
-      if (!response.ok) {
-        if (response.status === 409) {
-          writing = false
-          await sync()
-        }
-        throw Error(result.error || "采集失败，请重新核对记录。")
-      }
+      if (hold) await new Promise((r) => setTimeout(r, hold))
+      const result = localStation(req)
       accept(result)
       if (!modal.open || !popup.isConnected) return
       if (req.action === "cancel") list()
       else show(result.receiptId)
     } catch (e) {
-      error =
-        e instanceof TypeError || e.name === "TimeoutError"
-          ? "未收到回执，请先查看磅单记录再重试。"
-          : e.message
+      error = e.name === "QuotaExceededError"
+        ? "浏览器存储空间不足，未写入本次磅单。"
+        : e.message || "请核对磅单后重试。"
     } finally {
       clear()
       writing = false

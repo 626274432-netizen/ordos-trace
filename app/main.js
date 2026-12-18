@@ -370,7 +370,7 @@ async function sync(initial = false) {
       if (!initial && (v.rev === rev || reqRev !== rev || writing)) return
       accept(v)
     } else {
-      st = JSON.parse(localStorage.getItem(localKey) || "null") || fresh()
+      try { st = JSON.parse(localStorage.getItem(localKey) || "null") || fresh() } catch { st = fresh() }
       derive()
       if (initial && publicOnly && !params.has("preview")) {
         let b = products.find((x) => x.code === params.get("code")),
@@ -379,7 +379,7 @@ async function sync(initial = false) {
             : -1
         if (b && j !== undefined) {
           st.scans.push({ i: b.i, j, time: now() })
-          localStorage.setItem(localKey, JSON.stringify(st))
+          try { localStorage.setItem(localKey, JSON.stringify(st)) } catch {}
           derive()
         }
       }

@@ -230,7 +230,7 @@ const labelDesk = (() => {
          <div class="lb-note" role="status"></div>`
         }
         <div class="lotCode">包装批号　${esc(b.lot.pack)}</div>
-        <p class="lb-help">${!routes.some((t) => t.i === i) ? "尚未出库。" : ""}${/^https:\/\//.test(lan) ? "可用手机扫码核对，请在打印前检查门店和批号。数据重置后旧码可能失效。" : lan ? "手机连接同一局域网即可扫码。本地服务停止、网络地址更换或数据重置后，旧码可能失效。" : "仅限本机预览。请在连接局域网后重启服务，再生成手机可扫码的标签。"}</p>
+        <p class="lb-help">${!routes.some((t) => t.i === i) ? "尚未出库。" : ""}${/^https:\/\//.test(lan) ? "样例码可跨设备查看。新建批次和本次操作仅保存在当前浏览器，请在本机预览。" : lan ? "手机连接同一局域网即可扫码。本地服务停止、网络地址更换或数据重置后，旧码可能失效。" : "仅限本机预览。请在连接局域网后重启服务，再生成手机可扫码的标签。"}</p>
         <div class="lb-bottom">
         ${i >= 4 && j < 0 && page === 2 && role === 2 ? transferLink(b) : ""}
         ${btn(j < 0 ? "模拟扫码核验" : "模拟顾客扫码", "preview(" + i + "," + j + ")", "light", "scan")}
